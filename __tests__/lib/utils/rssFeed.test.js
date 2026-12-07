@@ -1,4 +1,4 @@
-import { createFeed, createFeedFileUrl } from '@/lib/utils/rss'
+import { createFeed, createFeedFileUrl, selectRssPosts } from '@/lib/utils/rss'
 
 const addItemMock = jest.fn()
 const rss2Mock = jest.fn(() => '<rss>ok</rss>')
@@ -78,6 +78,62 @@ describe('createFeedFileUrl', () => {
     expect(createFeedFileUrl('https://example.com/', 'blog', '')).toBe(
       'https://example.com/blog'
     )
+  })
+
+  it('normalizes bare and protocol-relative domains', () => {
+    expect(createFeedFileUrl(' www.jay2312.top/ ', '', 'rss/feed.xml')).toBe(
+      'https://www.jay2312.top/rss/feed.xml'
+    )
+    expect(createFeedFileUrl('//www.jay2312.top/', '/blog/')).toBe(
+      'https://www.jay2312.top/blog'
+    )
+    expect(createFeedFileUrl('http://example.com/')).toBe('http://example.com')
+  })
+})
+
+describe('selectRssPosts', () => {
+  const post = { type: 'Post', status: 'Published' }
+
+  it('selects the full published archive by publish time without changing allPages', () => {
+    const archive = Array.from({ length: 8 }, (_entry, index) => ({
+      ...post,
+      slug: `article/${index + 1}`,
+      publishDate: Date.UTC(2024, 0, index + 1),
+      publishDay: '2020-01-01'
+    }))
+    const newest = { ...post, slug: 'newest', publishDay: '2024-01-10' }
+    const undated = { ...post, slug: 'undated', publishDay: 'unknown' }
+    const allPages = [
+      ...archive,
+      null,
+      { ...post, type: 'Page' },
+      { ...post, status: 'Invisible' },
+      { ...post, status: 'Draft' },
+      { ...post, slug: 'article/profile' },
+      { ...post, slug: '/article/profile' },
+      { slug: 'missing-type-and-status' },
+      newest,
+      undated
+    ]
+    const original = [...allPages]
+    expect(selectRssPosts({ allPages, latestPosts: archive.slice(0, 6) })).toEqual([
+      newest,
+      ...archive.slice().reverse(),
+      undated
+    ])
+    expect(allPages).toEqual(original)
+  })
+
+  it('uses latestPosts when allPages is empty or omitted', () => {
+    const latestPosts = [post]
+    expect(selectRssPosts({ allPages: [], latestPosts })).toBe(latestPosts)
+    expect(selectRssPosts({ latestPosts })).toBe(latestPosts)
+    expect(selectRssPosts({ allPages: [], latestPosts: {} })).toEqual([])
+    expect(selectRssPosts()).toEqual([])
+  })
+
+  it('keeps an empty published archive when allPages only contains other entries', () => {
+    expect(selectRssPosts({ allPages: [null], latestPosts: [post] })).toEqual([])
   })
 })
 

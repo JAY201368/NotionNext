@@ -137,7 +137,11 @@ const PrismMac = () => {
         prismThemeLightPath,
         prismThemePrefixPath
       )
-      if (codeMacBar || codeCollapse) {
+      if (
+        codeMacBar ||
+        codeCollapse ||
+        getNotionArticle()?.closest('#theme-fieldbook')
+      ) {
         loadPrismMacStyleCSS()
         Promise.resolve(prismThemeReady)
           .catch(err => {
@@ -294,17 +298,15 @@ export const openCodeSidePanel = ({
   lineCount = 0,
   codeClassName = '',
   codeHtml = '',
-  text = ''
+  text = '',
+  trigger
 } = {}) => {
   if (typeof document === 'undefined' || !isCodeSidePanelSupported()) {
     return false
   }
 
-  const returnFocus =
-    document.activeElement instanceof HTMLElement
-      ? document.activeElement
-      : null
   closeCodeSidePanel()
+  const returnFocus = trigger || document.activeElement
 
   const root = document.createElement('div')
   root.id = CODE_SIDE_PANEL_ID
@@ -313,13 +315,14 @@ export const openCodeSidePanel = ({
   const backdrop = document.createElement('button')
   backdrop.type = 'button'
   backdrop.className = 'code-side-panel-backdrop'
-  backdrop.setAttribute('aria-label', '关闭代码预览侧栏')
+  backdrop.setAttribute('aria-label', '关闭代码预览窗口')
+  backdrop.tabIndex = -1
   backdrop.addEventListener('click', closeCodeSidePanel)
 
   const drawer = document.createElement('aside')
   drawer.className = 'code-side-panel-drawer'
   drawer.setAttribute('role', 'dialog')
-  drawer.setAttribute('aria-label', '代码预览侧栏')
+  drawer.setAttribute('aria-label', '代码预览窗口')
   drawer.setAttribute('aria-modal', 'true')
 
   const header = document.createElement('div')
@@ -346,9 +349,9 @@ export const openCodeSidePanel = ({
   copyButton.type = 'button'
   copyButton.className = 'code-side-panel-copy'
   copyButton.textContent = '复制'
+  copyButton.setAttribute('aria-live', 'polite')
+  let copyFeedbackTimer
   const copyCode = async () => {
-    const originalText = copyButton.textContent
-
     try {
       if (typeof navigator === 'undefined' || !navigator.clipboard?.writeText) {
         throw new Error('Clipboard unavailable')
@@ -359,8 +362,9 @@ export const openCodeSidePanel = ({
       copyButton.textContent = '复制失败'
     }
 
-    window.setTimeout(() => {
-      if (copyButton.isConnected) copyButton.textContent = originalText
+    window.clearTimeout(copyFeedbackTimer)
+    copyFeedbackTimer = window.setTimeout(() => {
+      copyButton.textContent = '复制'
     }, 1200)
   }
   copyButton.addEventListener('click', () => {
@@ -370,7 +374,7 @@ export const openCodeSidePanel = ({
   const closeButton = document.createElement('button')
   closeButton.type = 'button'
   closeButton.className = 'code-side-panel-close'
-  closeButton.setAttribute('aria-label', '关闭代码预览侧栏')
+  closeButton.setAttribute('aria-label', '关闭代码预览窗口')
   closeButton.textContent = '关闭'
   closeButton.addEventListener('click', closeCodeSidePanel)
 
@@ -381,6 +385,7 @@ export const openCodeSidePanel = ({
 
   const pre = document.createElement('pre')
   pre.className = 'code-side-panel-code'
+  pre.tabIndex = 0
   const code = document.createElement('code')
   code.className = codeClassName
   code.innerHTML = codeHtml
@@ -405,10 +410,10 @@ export const openCodeSidePanel = ({
       (activeElement === copyButton || !drawer.contains(activeElement))
     ) {
       event.preventDefault()
-      closeButton.focus()
+      pre.focus()
     } else if (
       !event.shiftKey &&
-      (activeElement === closeButton || !drawer.contains(activeElement))
+      (activeElement === pre || !drawer.contains(activeElement))
     ) {
       event.preventDefault()
       copyButton.focus()
@@ -440,7 +445,11 @@ export const openCodeSidePanel = ({
     document.documentElement.style.overflow = 'hidden'
   }
 
-  document.body.appendChild(root)
+  const mount =
+    returnFocus?.closest('#theme-fieldbook') ||
+    getNotionArticle()?.closest('#theme-fieldbook') ||
+    document.body
+  mount.appendChild(root)
   closeButton.focus()
   requestFrame(() => {
     if (root.isConnected) root.classList.add('is-open')
@@ -455,16 +464,21 @@ const createCodeSidePanelButton = ({ language, label, lineCount, code }) => {
   const button = document.createElement('button')
   button.type = 'button'
   button.className = 'collapse-side-panel-button'
-  button.textContent = '在侧栏查看'
-  button.setAttribute('aria-label', `在侧栏查看 ${label}`)
+  button.textContent = '全屏查看'
+  button.setAttribute('aria-label', `全屏查看 ${label}`)
   button.addEventListener('click', event => {
     event.stopPropagation()
+    const preview = code.cloneNode(true)
+    preview
+      .querySelectorAll('.line-numbers-rows, .line-numbers-sizer')
+      .forEach(node => node.remove())
     openCodeSidePanel({
       language,
       lineCount,
-      codeClassName: code.getAttribute('class') || '',
-      codeHtml: code.innerHTML,
-      text: code.textContent || ''
+      codeClassName: preview.className,
+      codeHtml: preview.innerHTML,
+      text: preview.textContent || '',
+      trigger: button
     })
   })
 
@@ -531,7 +545,10 @@ export const renderCollapseCode = (codeCollapse, codeCollapseExpandDefault) => {
 
       const className = code.getAttribute('class') || ''
       const languageMatch = className.match(/language-([\w-]+)/)
-      const language = languageMatch ? languageMatch[1] : ''
+      const language =
+        codeBlock.querySelector('.toolbar-item > span')?.textContent ||
+        languageMatch?.[1] ||
+        ''
 
       const text = code.textContent || ''
       const lineCount = text ? text.split('\n').length : 0
@@ -563,7 +580,8 @@ export const renderCollapseCode = (codeCollapse, codeCollapseExpandDefault) => {
         ? `${language.toUpperCase()} · ${lineCount} lines`
         : `${lineCount} lines`
 
-      header.innerHTML = `<span class="collapse-label">${label}</span><svg class="collapse-chevron" viewBox="0 0 20 20" fill="currentColor"><path fill-rule="evenodd" d="M6.293 6.293a1 1 0 0 1 1.414 0L10 8.586l2.293-2.293a1 1 0 0 1 1.414 1.414l-3 3a1 1 0 0 1-1.414 0l-3-3a1 1 0 0 1 0-1.414z" clip-rule="evenodd"/></svg>`
+      header.innerHTML = '<span class="collapse-label"></span><svg class="collapse-chevron" viewBox="0 0 20 20" fill="currentColor"><path fill-rule="evenodd" d="M6.293 6.293a1 1 0 0 1 1.414 0L10 8.586l2.293-2.293a1 1 0 0 1 1.414 1.414l-3 3a1 1 0 0 1-1.414 0l-3-3a1 1 0 0 1 0-1.414z" clip-rule="evenodd"/></svg>'
+      header.querySelector('.collapse-label').textContent = label
 
       const panel = document.createElement('div')
       panel.className = 'collapse-panel'
@@ -586,11 +604,45 @@ export const renderCollapseCode = (codeCollapse, codeCollapseExpandDefault) => {
       parent.insertBefore(collapseWrapper, codeBlock)
       panel.appendChild(codeBlock)
 
-      function setExpanded(expanded) {
+      let expandTimer
+      function clearExpandTransition() {
+        panel.removeEventListener('transitionend', finishExpanding)
+        window.clearTimeout(expandTimer)
+        panel.classList.remove('is-transitioning')
+      }
+
+      function finishExpanding(event) {
+        if (
+          event &&
+          (event.target !== panel || event.propertyName !== 'max-height')
+        )
+          return
+        clearExpandTransition()
+        if (panelWrapper.classList.contains('is-expanded')) {
+          panel.style.maxHeight = 'none'
+        }
+      }
+
+      function setExpanded(expanded, { immediate = false } = {}) {
+        clearExpandTransition()
+        if (!expanded && panel.style.maxHeight === 'none') {
+          panel.style.maxHeight = `${panel.scrollHeight}px`
+          void panel.offsetHeight
+        }
         panelWrapper.classList.toggle('is-expanded', expanded)
         panel.classList.toggle('is-expanded', expanded)
+        panel.inert = !expanded
         header.setAttribute('aria-expanded', expanded ? 'true' : 'false')
-        panel.style.maxHeight = expanded ? `${panel.scrollHeight}px` : '0px'
+        if (!expanded || immediate) {
+          panel.style.maxHeight = expanded ? 'none' : '0px'
+          return
+        }
+
+        Prism.plugins.lineNumbers?.resize(code.parentElement)
+        panel.classList.add('is-transitioning')
+        panel.style.maxHeight = `${panel.scrollHeight}px`
+        panel.addEventListener('transitionend', finishExpanding)
+        expandTimer = window.setTimeout(finishExpanding, 360)
       }
 
       header.addEventListener('click', () => {
@@ -598,7 +650,7 @@ export const renderCollapseCode = (codeCollapse, codeCollapseExpandDefault) => {
         setExpanded(!expanded)
       })
 
-      setExpanded(Boolean(codeCollapseExpandDefault))
+      setExpanded(Boolean(codeCollapseExpandDefault), { immediate: true })
     } catch (err) {
       console.warn('[PrismMac] collapse code failed:', err)
     }

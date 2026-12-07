@@ -1,6 +1,6 @@
 import BLOG from '@/blog.config'
 import { fetchGlobalAllData } from '@/lib/db/SiteDataApi'
-import { createFeed } from '@/lib/utils/rss'
+import { attachFeedStylesheet, createFeed, selectRssPosts } from '@/lib/utils/rss'
 
 /**
  * In-memory RSS cache to avoid regenerating on every request.
@@ -25,7 +25,6 @@ function isCacheFresh() {
  */
 async function generateRssContent() {
   const locale = BLOG.LANG
-  const defaultLocale = BLOG.LANG
   const pageId = BLOG.NOTION_PAGE_ID
 
   // Parse the first (default) page ID for data fetching
@@ -35,18 +34,19 @@ async function generateRssContent() {
     : pageIds[0]
 
   const props = await fetchGlobalAllData({ from: 'rss-api', pageId: targetId, locale })
-  if (!props || !props.allPages) {
+  if (!props) {
     return null
   }
 
-  const { siteInfo, allPages, NOTION_CONFIG } = props
+  const { siteInfo, allPages, latestPosts, NOTION_CONFIG } = props
+  const subPath = NOTION_CONFIG?.SUB_PATH || BLOG.SUB_PATH
 
   // 复用构建时同一份文章列表，保证兜底 feed 与静态 feed 的条数与顺序一致
-  const latestPosts = (props.latestPosts || []).filter(
-    post => post.type === 'Post' && post.status === 'Published'
+  const posts = selectRssPosts({ allPages, latestPosts }).filter(
+    post => post?.type === 'Post' && post.status === 'Published'
   )
 
-  if (latestPosts.length === 0) {
+  if (posts.length === 0) {
     return null
   }
 
@@ -54,14 +54,14 @@ async function generateRssContent() {
   const feed = await createFeed({
     siteInfo,
     NOTION_CONFIG,
-    posts: latestPosts,
+    posts,
     allPages,
-    subPath: NOTION_CONFIG?.SUB_PATH || BLOG.SUB_PATH
+    subPath
   })
 
   return {
-    xml: feed.rss2(),
-    atomXml: feed.atom1(),
+    xml: attachFeedStylesheet(feed.rss2(), subPath),
+    atomXml: attachFeedStylesheet(feed.atom1(), subPath),
     json: feed.json1()
   }
 }
@@ -90,19 +90,18 @@ export default async function handler(req, res) {
 
     res.setHeader('Cache-Control', 'public, s-maxage=600, stale-while-revalidate=3600')
 
-    if (format === 'atom') {
-      res.setHeader('Content-Type', 'application/atom+xml; charset=utf-8')
-      return res.status(200).send(rssCache.atomXml)
-    }
-
     if (format === 'json') {
       res.setHeader('Content-Type', 'application/json; charset=utf-8')
       return res.status(200).send(rssCache.json)
     }
 
-    // Default: RSS 2.0
-    res.setHeader('Content-Type', 'application/rss+xml; charset=utf-8')
-    return res.status(200).send(rssCache.xml)
+    // Browser navigations need a generic XML MIME type to apply the stylesheet.
+    const isAtom = format === 'atom'
+    const isBrowser = req.headers?.accept?.includes('text/html')
+    const feedType = isAtom ? 'application/atom+xml' : 'application/rss+xml'
+    res.setHeader('Vary', 'Accept')
+    res.setHeader('Content-Type', `${isBrowser ? 'application/xml' : feedType}; charset=utf-8`)
+    return res.status(200).send(isAtom ? rssCache.atomXml : rssCache.xml)
   } catch (error) {
     console.error('[RSS API] Error generating feed:', error)
     return res.status(500).json({ message: 'Failed to generate RSS feed' })

@@ -153,7 +153,7 @@ describe('PrismMac code side panel', () => {
     renderCollapseCode(true, false)
 
     const sidePanelButton = document.querySelector('.collapse-side-panel-button')
-    expect(sidePanelButton).toHaveTextContent('在侧栏查看')
+    expect(sidePanelButton).toHaveTextContent('全屏查看')
 
     fireEvent.click(sidePanelButton)
 
@@ -170,5 +170,41 @@ describe('PrismMac code side panel', () => {
 
     expect(document.querySelector('.collapse-wrapper')).toBeInTheDocument()
     expect(document.querySelector('.collapse-side-panel-button')).not.toBeInTheDocument()
+  })
+
+  it('leaves initially expanded code free to grow after rendering', () => {
+    appendCodeToolbar()
+
+    renderCollapseCode(true, true)
+
+    const panel = document.querySelector('.collapse-panel.is-expanded')
+    expect(panel).toBeInTheDocument()
+    expect(panel.style.maxHeight).toBe('none')
+  })
+
+  it('releases the animated height and cancels a pending expansion on close', () => {
+    jest.useFakeTimers()
+    try {
+      appendCodeToolbar()
+      renderCollapseCode(true, false)
+
+      const panel = document.querySelector('.collapse-panel')
+      const header = document.querySelector('.collapse-header')
+      Object.defineProperty(panel, 'scrollHeight', { value: 240 })
+
+      fireEvent.click(header)
+      expect(panel.style.maxHeight).toBe('240px')
+      jest.advanceTimersByTime(360)
+      expect(panel.style.maxHeight).toBe('none')
+
+      fireEvent.click(header)
+      fireEvent.click(header)
+      fireEvent.click(header)
+      jest.advanceTimersByTime(360)
+      expect(header).toHaveAttribute('aria-expanded', 'false')
+      expect(panel.style.maxHeight).toBe('0px')
+    } finally {
+      jest.useRealTimers()
+    }
   })
 })

@@ -1,0 +1,847 @@
+{
+  "schemaVersion": 2,
+  "generatedAt": "2026-12-07T06:20:32Z",
+  "title": "Design System: Field Explorer's Ring-Bound Fieldbook",
+  "extensions": {
+    "colorMeta": {
+      "blueprint-cobalt": {
+        "role": "primary",
+        "displayName": "Blueprint Cobalt",
+        "canonical": "oklch(47.6% 0.1194 256.7)",
+        "tonalRamp": [
+          "oklch(15% 0.0501 256.7)",
+          "oklch(27% 0.0776 256.7)",
+          "oklch(39% 0.105 256.7)",
+          "oklch(51% 0.1194 256.7)",
+          "oklch(63% 0.1194 256.7)",
+          "oklch(75% 0.1015 256.7)",
+          "oklch(86% 0.0656 256.7)",
+          "oklch(95% 0.0334 256.7)"
+        ]
+      },
+      "blueprint-cobalt-hover": {
+        "role": "primary",
+        "displayName": "Blueprint Cobalt Hover",
+        "canonical": "oklch(39.6% 0.1016 257.2)",
+        "tonalRamp": [
+          "oklch(15% 0.0427 257.2)",
+          "oklch(27% 0.066 257.2)",
+          "oklch(39% 0.0894 257.2)",
+          "oklch(51% 0.1016 257.2)",
+          "oklch(63% 0.1016 257.2)",
+          "oklch(75% 0.0864 257.2)",
+          "oklch(86% 0.0559 257.2)",
+          "oklch(95% 0.0285 257.2)"
+        ]
+      },
+      "blueprint-tint": {
+        "role": "primary",
+        "displayName": "Blueprint Tint",
+        "canonical": "oklch(97.5% 0.0079 253.9)",
+        "tonalRamp": [
+          "oklch(15% 0.0033 253.9)",
+          "oklch(27% 0.0052 253.9)",
+          "oklch(39% 0.007 253.9)",
+          "oklch(51% 0.0079 253.9)",
+          "oklch(63% 0.0079 253.9)",
+          "oklch(75% 0.0067 253.9)",
+          "oklch(86% 0.0044 253.9)",
+          "oklch(95% 0.0022 253.9)"
+        ]
+      },
+      "blueprint-line": {
+        "role": "primary",
+        "displayName": "Blueprint Line",
+        "canonical": "oklch(47.6% 0.1194 256.7 / 0.22)",
+        "tonalRamp": [
+          "oklch(15% 0.0501 256.7)",
+          "oklch(27% 0.0776 256.7)",
+          "oklch(39% 0.105 256.7)",
+          "oklch(51% 0.1194 256.7)",
+          "oklch(63% 0.1194 256.7)",
+          "oklch(75% 0.1015 256.7)",
+          "oklch(86% 0.0656 256.7)",
+          "oklch(95% 0.0334 256.7)"
+        ]
+      },
+      "blueprint-grid": {
+        "role": "primary",
+        "displayName": "Blueprint Grid",
+        "canonical": "oklch(47.6% 0.1194 256.7 / 0.045)",
+        "tonalRamp": [
+          "oklch(15% 0.0501 256.7)",
+          "oklch(27% 0.0776 256.7)",
+          "oklch(39% 0.105 256.7)",
+          "oklch(51% 0.1194 256.7)",
+          "oklch(63% 0.1194 256.7)",
+          "oklch(75% 0.1015 256.7)",
+          "oklch(86% 0.0656 256.7)",
+          "oklch(95% 0.0334 256.7)"
+        ]
+      },
+      "terracotta-stamp": {
+        "role": "secondary",
+        "displayName": "Terracotta Stamp",
+        "canonical": "oklch(61.7% 0.1375 39.0)",
+        "tonalRamp": [
+          "oklch(15% 0.0578 39.0)",
+          "oklch(27% 0.0894 39.0)",
+          "oklch(39% 0.121 39.0)",
+          "oklch(51% 0.1375 39.0)",
+          "oklch(63% 0.1375 39.0)",
+          "oklch(75% 0.1169 39.0)",
+          "oklch(86% 0.0757 39.0)",
+          "oklch(95% 0.0385 39.0)"
+        ]
+      },
+      "terracotta-seal-ink": {
+        "role": "secondary",
+        "displayName": "Terracotta Seal Ink",
+        "canonical": "oklch(48.0% 0.1195 38.8)",
+        "tonalRamp": [
+          "oklch(15% 0.0502 38.8)",
+          "oklch(27% 0.0777 38.8)",
+          "oklch(39% 0.1051 38.8)",
+          "oklch(51% 0.1195 38.8)",
+          "oklch(63% 0.1195 38.8)",
+          "oklch(75% 0.1016 38.8)",
+          "oklch(86% 0.0657 38.8)",
+          "oklch(95% 0.0335 38.8)"
+        ]
+      },
+      "sage-linen-rim": {
+        "role": "neutral",
+        "displayName": "Sage-Linen Rim",
+        "canonical": "oklch(93.1% 0.007 124.5)",
+        "tonalRamp": [
+          "oklch(15% 0.0029 124.5)",
+          "oklch(27% 0.0045 124.5)",
+          "oklch(39% 0.0062 124.5)",
+          "oklch(51% 0.007 124.5)",
+          "oklch(63% 0.007 124.5)",
+          "oklch(75% 0.0059 124.5)",
+          "oklch(86% 0.0038 124.5)",
+          "oklch(95% 0.002 124.5)"
+        ]
+      },
+      "rim-seam": {
+        "role": "neutral",
+        "displayName": "Rim Seam",
+        "canonical": "oklch(88.0% 0.0116 128.6)",
+        "tonalRamp": [
+          "oklch(15% 0.0049 128.6)",
+          "oklch(27% 0.0076 128.6)",
+          "oklch(39% 0.0102 128.6)",
+          "oklch(51% 0.0116 128.6)",
+          "oklch(63% 0.0116 128.6)",
+          "oklch(75% 0.0099 128.6)",
+          "oklch(86% 0.0064 128.6)",
+          "oklch(95% 0.0033 128.6)"
+        ]
+      },
+      "cotton-paper": {
+        "role": "neutral",
+        "displayName": "Cotton Paper",
+        "canonical": "oklch(97.9% 0.007 88.6)",
+        "tonalRamp": [
+          "oklch(15% 0.0029 88.6)",
+          "oklch(27% 0.0045 88.6)",
+          "oklch(39% 0.0061 88.6)",
+          "oklch(51% 0.007 88.6)",
+          "oklch(63% 0.007 88.6)",
+          "oklch(75% 0.0059 88.6)",
+          "oklch(86% 0.0038 88.6)",
+          "oklch(95% 0.0019 88.6)"
+        ]
+      },
+      "cotton-paper-soft": {
+        "role": "neutral",
+        "displayName": "Soft Cotton Paper",
+        "canonical": "oklch(95.8% 0.0124 91.5)",
+        "tonalRamp": [
+          "oklch(15% 0.0052 91.5)",
+          "oklch(27% 0.008 91.5)",
+          "oklch(39% 0.0109 91.5)",
+          "oklch(51% 0.0124 91.5)",
+          "oklch(63% 0.0124 91.5)",
+          "oklch(75% 0.0105 91.5)",
+          "oklch(86% 0.0068 91.5)",
+          "oklch(95% 0.0035 91.5)"
+        ]
+      },
+      "glassine-coat": {
+        "role": "neutral",
+        "displayName": "Glassine Coat",
+        "canonical": "oklch(97.9% 0.007 88.6 / 0.92)",
+        "tonalRamp": [
+          "oklch(15% 0.0029 88.6)",
+          "oklch(27% 0.0045 88.6)",
+          "oklch(39% 0.0061 88.6)",
+          "oklch(51% 0.007 88.6)",
+          "oklch(63% 0.007 88.6)",
+          "oklch(75% 0.0059 88.6)",
+          "oklch(86% 0.0038 88.6)",
+          "oklch(95% 0.0019 88.6)"
+        ]
+      },
+      "essay-wash": {
+        "role": "neutral",
+        "displayName": "Essay Wash",
+        "canonical": "oklch(97.9% 0.007 88.6 / 0.82)",
+        "tonalRamp": [
+          "oklch(15% 0.0029 88.6)",
+          "oklch(27% 0.0045 88.6)",
+          "oklch(39% 0.0061 88.6)",
+          "oklch(51% 0.007 88.6)",
+          "oklch(63% 0.007 88.6)",
+          "oklch(75% 0.0059 88.6)",
+          "oklch(86% 0.0038 88.6)",
+          "oklch(95% 0.0019 88.6)"
+        ]
+      },
+      "pine-ink": {
+        "role": "neutral",
+        "displayName": "Pine Ink",
+        "canonical": "oklch(25.3% 0.0103 164.0)",
+        "tonalRamp": [
+          "oklch(15% 0.0043 164.0)",
+          "oklch(27% 0.0067 164.0)",
+          "oklch(39% 0.0091 164.0)",
+          "oklch(51% 0.0103 164.0)",
+          "oklch(63% 0.0103 164.0)",
+          "oklch(75% 0.0088 164.0)",
+          "oklch(86% 0.0057 164.0)",
+          "oklch(95% 0.0029 164.0)"
+        ]
+      },
+      "sage-muted-ink": {
+        "role": "neutral",
+        "displayName": "Muted Sage Ink",
+        "canonical": "oklch(47.8% 0.0158 166.6)",
+        "tonalRamp": [
+          "oklch(15% 0.0066 166.6)",
+          "oklch(27% 0.0103 166.6)",
+          "oklch(39% 0.0139 166.6)",
+          "oklch(51% 0.0158 166.6)",
+          "oklch(63% 0.0158 166.6)",
+          "oklch(75% 0.0134 166.6)",
+          "oklch(86% 0.0087 166.6)",
+          "oklch(95% 0.0044 166.6)"
+        ]
+      },
+      "sage-subtle-ink": {
+        "role": "neutral",
+        "displayName": "Subtle Sage Ink",
+        "canonical": "oklch(59.9% 0.015 166.9)",
+        "tonalRamp": [
+          "oklch(15% 0.0063 166.9)",
+          "oklch(27% 0.0097 166.9)",
+          "oklch(39% 0.0132 166.9)",
+          "oklch(51% 0.015 166.9)",
+          "oklch(63% 0.015 166.9)",
+          "oklch(75% 0.0127 166.9)",
+          "oklch(86% 0.0082 166.9)",
+          "oklch(95% 0.0042 166.9)"
+        ]
+      },
+      "hairline-rule": {
+        "role": "neutral",
+        "displayName": "Hairline Rule",
+        "canonical": "oklch(25.3% 0.0103 164.0 / 0.1)",
+        "tonalRamp": [
+          "oklch(15% 0.0043 164.0)",
+          "oklch(27% 0.0067 164.0)",
+          "oklch(39% 0.0091 164.0)",
+          "oklch(51% 0.0103 164.0)",
+          "oklch(63% 0.0103 164.0)",
+          "oklch(75% 0.0088 164.0)",
+          "oklch(86% 0.0057 164.0)",
+          "oklch(95% 0.0029 164.0)"
+        ]
+      },
+      "nickel-ring-metal": {
+        "role": "neutral",
+        "displayName": "Nickel Ring Metal",
+        "canonical": "oklch(88.4% 0.0092 134.9)",
+        "tonalRamp": [
+          "oklch(15% 0.0039 134.9)",
+          "oklch(27% 0.006 134.9)",
+          "oklch(39% 0.0081 134.9)",
+          "oklch(51% 0.0092 134.9)",
+          "oklch(63% 0.0092 134.9)",
+          "oklch(75% 0.0078 134.9)",
+          "oklch(86% 0.005 134.9)",
+          "oklch(95% 0.0026 134.9)"
+        ]
+      },
+      "nickel-ring-stroke": {
+        "role": "neutral",
+        "displayName": "Nickel Ring Stroke",
+        "canonical": "oklch(62.7% 0.0162 142.2)",
+        "tonalRamp": [
+          "oklch(15% 0.0068 142.2)",
+          "oklch(27% 0.0105 142.2)",
+          "oklch(39% 0.0143 142.2)",
+          "oklch(51% 0.0162 142.2)",
+          "oklch(63% 0.0162 142.2)",
+          "oklch(75% 0.0138 142.2)",
+          "oklch(86% 0.0089 142.2)",
+          "oklch(95% 0.0045 142.2)"
+        ]
+      },
+      "nickel-ring-glint": {
+        "role": "neutral",
+        "displayName": "Nickel Ring Glint",
+        "canonical": "oklch(97.8% 0.0041 121.6)",
+        "tonalRamp": [
+          "oklch(15% 0.0017 121.6)",
+          "oklch(27% 0.0027 121.6)",
+          "oklch(39% 0.0036 121.6)",
+          "oklch(51% 0.0041 121.6)",
+          "oklch(63% 0.0041 121.6)",
+          "oklch(75% 0.0035 121.6)",
+          "oklch(86% 0.0022 121.6)",
+          "oklch(95% 0.0011 121.6)"
+        ]
+      },
+      "loupe-backdrop": {
+        "role": "neutral",
+        "displayName": "Loupe Backdrop",
+        "canonical": "oklch(22.6% 0.014 163.4 / 0.38)",
+        "tonalRamp": [
+          "oklch(15% 0.0059 163.4)",
+          "oklch(27% 0.0091 163.4)",
+          "oklch(39% 0.0123 163.4)",
+          "oklch(51% 0.014 163.4)",
+          "oklch(63% 0.014 163.4)",
+          "oklch(75% 0.0119 163.4)",
+          "oklch(86% 0.0077 163.4)",
+          "oklch(95% 0.0039 163.4)"
+        ]
+      },
+      "night-rim": {
+        "role": "neutral",
+        "displayName": "Night Rim",
+        "canonical": "oklch(19.2% 0.0062 156.6)",
+        "tonalRamp": [
+          "oklch(15% 0.0026 156.6)",
+          "oklch(27% 0.004 156.6)",
+          "oklch(39% 0.0054 156.6)",
+          "oklch(51% 0.0062 156.6)",
+          "oklch(63% 0.0062 156.6)",
+          "oklch(75% 0.0052 156.6)",
+          "oklch(86% 0.0034 156.6)",
+          "oklch(95% 0.0017 156.6)"
+        ]
+      },
+      "night-rim-seam": {
+        "role": "neutral",
+        "displayName": "Night Rim Seam",
+        "canonical": "oklch(27.4% 0.0112 156.4)",
+        "tonalRamp": [
+          "oklch(15% 0.0047 156.4)",
+          "oklch(27% 0.0073 156.4)",
+          "oklch(39% 0.0099 156.4)",
+          "oklch(51% 0.0112 156.4)",
+          "oklch(63% 0.0112 156.4)",
+          "oklch(75% 0.0095 156.4)",
+          "oklch(86% 0.0062 156.4)",
+          "oklch(95% 0.0031 156.4)"
+        ]
+      },
+      "night-paper": {
+        "role": "neutral",
+        "displayName": "Night Cotton Paper",
+        "canonical": "oklch(23.4% 0.0082 153.3)",
+        "tonalRamp": [
+          "oklch(15% 0.0035 153.3)",
+          "oklch(27% 0.0053 153.3)",
+          "oklch(39% 0.0072 153.3)",
+          "oklch(51% 0.0082 153.3)",
+          "oklch(63% 0.0082 153.3)",
+          "oklch(75% 0.007 153.3)",
+          "oklch(86% 0.0045 153.3)",
+          "oklch(95% 0.0023 153.3)"
+        ]
+      },
+      "night-paper-soft": {
+        "role": "neutral",
+        "displayName": "Night Soft Paper",
+        "canonical": "oklch(26.6% 0.0103 151.4)",
+        "tonalRamp": [
+          "oklch(15% 0.0043 151.4)",
+          "oklch(27% 0.0067 151.4)",
+          "oklch(39% 0.009 151.4)",
+          "oklch(51% 0.0103 151.4)",
+          "oklch(63% 0.0103 151.4)",
+          "oklch(75% 0.0087 151.4)",
+          "oklch(86% 0.0056 151.4)",
+          "oklch(95% 0.0029 151.4)"
+        ]
+      },
+      "night-blueprint-bg": {
+        "role": "primary",
+        "displayName": "Night Blueprint Tint",
+        "canonical": "oklch(24.9% 0.0304 256.9)",
+        "tonalRamp": [
+          "oklch(15% 0.0128 256.9)",
+          "oklch(27% 0.0197 256.9)",
+          "oklch(39% 0.0267 256.9)",
+          "oklch(51% 0.0304 256.9)",
+          "oklch(63% 0.0304 256.9)",
+          "oklch(75% 0.0258 256.9)",
+          "oklch(86% 0.0167 256.9)",
+          "oklch(95% 0.0085 256.9)"
+        ]
+      },
+      "night-ink": {
+        "role": "neutral",
+        "displayName": "Night Ink",
+        "canonical": "oklch(95.2% 0.0062 137.8)",
+        "tonalRamp": [
+          "oklch(15% 0.0026 137.8)",
+          "oklch(27% 0.004 137.8)",
+          "oklch(39% 0.0054 137.8)",
+          "oklch(51% 0.0062 137.8)",
+          "oklch(63% 0.0062 137.8)",
+          "oklch(75% 0.0053 137.8)",
+          "oklch(86% 0.0034 137.8)",
+          "oklch(95% 0.0017 137.8)"
+        ]
+      },
+      "night-muted": {
+        "role": "neutral",
+        "displayName": "Night Muted Ink",
+        "canonical": "oklch(74.4% 0.015 162.3)",
+        "tonalRamp": [
+          "oklch(15% 0.0063 162.3)",
+          "oklch(27% 0.0097 162.3)",
+          "oklch(39% 0.0132 162.3)",
+          "oklch(51% 0.015 162.3)",
+          "oklch(63% 0.015 162.3)",
+          "oklch(75% 0.0127 162.3)",
+          "oklch(86% 0.0082 162.3)",
+          "oklch(95% 0.0042 162.3)"
+        ]
+      },
+      "night-subtle": {
+        "role": "neutral",
+        "displayName": "Night Subtle Ink",
+        "canonical": "oklch(61.2% 0.0157 162.2)",
+        "tonalRamp": [
+          "oklch(15% 0.0066 162.2)",
+          "oklch(27% 0.0102 162.2)",
+          "oklch(39% 0.0138 162.2)",
+          "oklch(51% 0.0157 162.2)",
+          "oklch(63% 0.0157 162.2)",
+          "oklch(75% 0.0133 162.2)",
+          "oklch(86% 0.0086 162.2)",
+          "oklch(95% 0.0044 162.2)"
+        ]
+      },
+      "night-cobalt": {
+        "role": "primary",
+        "displayName": "Night Blueprint Cobalt",
+        "canonical": "oklch(73.6% 0.136 261.1)",
+        "tonalRamp": [
+          "oklch(15% 0.0571 261.1)",
+          "oklch(27% 0.0884 261.1)",
+          "oklch(39% 0.1197 261.1)",
+          "oklch(51% 0.136 261.1)",
+          "oklch(63% 0.136 261.1)",
+          "oklch(75% 0.1156 261.1)",
+          "oklch(86% 0.0748 261.1)",
+          "oklch(95% 0.0381 261.1)"
+        ]
+      },
+      "night-cobalt-hover": {
+        "role": "primary",
+        "displayName": "Night Blueprint Cobalt Hover",
+        "canonical": "oklch(81.6% 0.0925 260.1)",
+        "tonalRamp": [
+          "oklch(15% 0.0388 260.1)",
+          "oklch(27% 0.0601 260.1)",
+          "oklch(39% 0.0814 260.1)",
+          "oklch(51% 0.0925 260.1)",
+          "oklch(63% 0.0925 260.1)",
+          "oklch(75% 0.0786 260.1)",
+          "oklch(86% 0.0509 260.1)",
+          "oklch(95% 0.0259 260.1)"
+        ]
+      },
+      "night-terracotta": {
+        "role": "secondary",
+        "displayName": "Night Terracotta Stamp",
+        "canonical": "oklch(68.8% 0.1348 39.7)",
+        "tonalRamp": [
+          "oklch(15% 0.0566 39.7)",
+          "oklch(27% 0.0876 39.7)",
+          "oklch(39% 0.1187 39.7)",
+          "oklch(51% 0.1348 39.7)",
+          "oklch(63% 0.1348 39.7)",
+          "oklch(75% 0.1146 39.7)",
+          "oklch(86% 0.0742 39.7)",
+          "oklch(95% 0.0378 39.7)"
+        ]
+      },
+      "night-seal-ink": {
+        "role": "secondary",
+        "displayName": "Night Terracotta Seal Ink",
+        "canonical": "oklch(76.0% 0.1214 41.5)",
+        "tonalRamp": [
+          "oklch(15% 0.051 41.5)",
+          "oklch(27% 0.0789 41.5)",
+          "oklch(39% 0.1068 41.5)",
+          "oklch(51% 0.1214 41.5)",
+          "oklch(63% 0.1214 41.5)",
+          "oklch(75% 0.1032 41.5)",
+          "oklch(86% 0.0668 41.5)",
+          "oklch(95% 0.034 41.5)"
+        ]
+      },
+      "night-line": {
+        "role": "neutral",
+        "displayName": "Night Hairline Rule",
+        "canonical": "oklch(95.2% 0.0062 137.8 / 0.15)",
+        "tonalRamp": [
+          "oklch(15% 0.0026 137.8)",
+          "oklch(27% 0.004 137.8)",
+          "oklch(39% 0.0054 137.8)",
+          "oklch(51% 0.0062 137.8)",
+          "oklch(63% 0.0062 137.8)",
+          "oklch(75% 0.0053 137.8)",
+          "oklch(86% 0.0034 137.8)",
+          "oklch(95% 0.0017 137.8)"
+        ]
+      },
+      "night-blue-line": {
+        "role": "primary",
+        "displayName": "Night Blueprint Line",
+        "canonical": "oklch(73.6% 0.136 261.1 / 0.28)",
+        "tonalRamp": [
+          "oklch(15% 0.0571 261.1)",
+          "oklch(27% 0.0884 261.1)",
+          "oklch(39% 0.1197 261.1)",
+          "oklch(51% 0.136 261.1)",
+          "oklch(63% 0.136 261.1)",
+          "oklch(75% 0.1156 261.1)",
+          "oklch(86% 0.0748 261.1)",
+          "oklch(95% 0.0381 261.1)"
+        ]
+      },
+      "night-grid": {
+        "role": "primary",
+        "displayName": "Night Blueprint Grid",
+        "canonical": "oklch(73.6% 0.136 261.1 / 0.05)",
+        "tonalRamp": [
+          "oklch(15% 0.0571 261.1)",
+          "oklch(27% 0.0884 261.1)",
+          "oklch(39% 0.1197 261.1)",
+          "oklch(51% 0.136 261.1)",
+          "oklch(63% 0.136 261.1)",
+          "oklch(75% 0.1156 261.1)",
+          "oklch(86% 0.0748 261.1)",
+          "oklch(95% 0.0381 261.1)"
+        ]
+      },
+      "night-ring-metal": {
+        "role": "neutral",
+        "displayName": "Night Nickel Ring Metal",
+        "canonical": "oklch(50.1% 0.0136 153.4)",
+        "tonalRamp": [
+          "oklch(15% 0.0057 153.4)",
+          "oklch(27% 0.0088 153.4)",
+          "oklch(39% 0.012 153.4)",
+          "oklch(51% 0.0136 153.4)",
+          "oklch(63% 0.0136 153.4)",
+          "oklch(75% 0.0116 153.4)",
+          "oklch(86% 0.0075 153.4)",
+          "oklch(95% 0.0038 153.4)"
+        ]
+      },
+      "night-ring-stroke": {
+        "role": "neutral",
+        "displayName": "Night Nickel Ring Stroke",
+        "canonical": "oklch(66.4% 0.0137 149.2)",
+        "tonalRamp": [
+          "oklch(15% 0.0058 149.2)",
+          "oklch(27% 0.0089 149.2)",
+          "oklch(39% 0.0121 149.2)",
+          "oklch(51% 0.0137 149.2)",
+          "oklch(63% 0.0137 149.2)",
+          "oklch(75% 0.0117 149.2)",
+          "oklch(86% 0.0076 149.2)",
+          "oklch(95% 0.0038 149.2)"
+        ]
+      },
+      "night-ring-glint": {
+        "role": "neutral",
+        "displayName": "Night Nickel Ring Glint",
+        "canonical": "oklch(71.6% 0.0143 152.5)",
+        "tonalRamp": [
+          "oklch(15% 0.006 152.5)",
+          "oklch(27% 0.0093 152.5)",
+          "oklch(39% 0.0126 152.5)",
+          "oklch(51% 0.0143 152.5)",
+          "oklch(63% 0.0143 152.5)",
+          "oklch(75% 0.0121 152.5)",
+          "oklch(86% 0.0078 152.5)",
+          "oklch(95% 0.004 152.5)"
+        ]
+      }
+    },
+    "typographyMeta": {
+      "mark": {
+        "displayName": "Brand Mark",
+        "purpose": "Top-left JAY masthead wordmark."
+      },
+      "display": {
+        "displayName": "Display",
+        "purpose": "Primary H1 headings on section, article, search, archive, and 404 pages."
+      },
+      "display-bio": {
+        "displayName": "Bio Statement",
+        "purpose": "Homepage H1 thesis statement in the masthead."
+      },
+      "headline": {
+        "displayName": "Headline",
+        "purpose": "Section H2 headings (Portfolio, Photos, Blog) and panel titles."
+      },
+      "title": {
+        "displayName": "Title",
+        "purpose": "Card headings and sub-section titles."
+      },
+      "body": {
+        "displayName": "Body",
+        "purpose": "Long-form article prose constrained to a 72ch reading measure."
+      },
+      "body-compact": {
+        "displayName": "Body Compact",
+        "purpose": "Two-line clamped serif excerpts in project and essay cards."
+      },
+      "label": {
+        "displayName": "Label",
+        "purpose": "Binder index divider tabs, primary search triggers, and UI controls."
+      },
+      "chip": {
+        "displayName": "Chip",
+        "purpose": "Category pills and external Repository / Live Demo spec chips."
+      },
+      "stamp": {
+        "displayName": "Stamp",
+        "purpose": "Terracotta project status seals and contact-sheet stamp metadata."
+      },
+      "mono": {
+        "displayName": "Mono",
+        "purpose": "Spec keys, timestamps, frame identifiers, archive dates, and code blocks."
+      },
+      "mono-colophon": {
+        "displayName": "Colophon",
+        "purpose": "Masthead LOG · XX counter badge."
+      }
+    },
+    "shadows": [
+      {
+        "name": "ambient-paper-lift",
+        "value": "0 6px 20px -8px rgba(30,36,33,.08)",
+        "purpose": "Single subtle shadow separating paper sheets, project cards, photo sleeves, dropdown menus, and modal panels from the grid."
+      },
+      {
+        "name": "loupe-backdrop-blur",
+        "value": "blur(10px)",
+        "purpose": "Frosted-glass backdrop blur applied exclusively behind the L3 Loupe Lightbox dialog over rgba(22,30,26,.38)."
+      }
+    ],
+    "motion": [
+      {
+        "name": "ease-fieldbook",
+        "value": "cubic-bezier(.22,1,.36,1)",
+        "purpose": "Exponential ease-out curve governing all binder tab and glassine sleeve lifts."
+      },
+      {
+        "name": "tab-lift",
+        "value": "transform .18s cubic-bezier(.22,1,.36,1), background-color .18s cubic-bezier(.22,1,.36,1), border-color .18s cubic-bezier(.22,1,.36,1), color .18s cubic-bezier(.22,1,.36,1)",
+        "purpose": "Physical translateY(-2px) hover lift on inactive binder index tabs."
+      },
+      {
+        "name": "sleeve-lift",
+        "value": "transform .22s cubic-bezier(.22,1,.36,1), border-color .22s cubic-bezier(.22,1,.36,1)",
+        "purpose": "Physical translateY(-2px) hover lift and blueprint border highlight on non-empty glassine photo sleeves."
+      },
+      {
+        "name": "year-toggle",
+        "value": "rotate(45deg)",
+        "purpose": "Rotates the 17px plus icon into an X when an archive year accordion opens."
+      }
+    ],
+    "breakpoints": [
+      {
+        "name": "mobile-max",
+        "value": "767px"
+      },
+      {
+        "name": "md",
+        "value": "768px"
+      },
+      {
+        "name": "lg",
+        "value": "1024px"
+      }
+    ]
+  },
+  "components": [
+    {
+      "name": "Binder Index Tabs",
+      "kind": "nav",
+      "refersTo": "tab-active",
+      "description": "Top physical index divider tabs along the upper binding edge with terracotta active top bar.",
+      "html": "<nav class=\"ds-tabs\" aria-label=\"活页索引\"><a href=\"#\" class=\"ds-tab\" aria-current=\"page\">Overview</a><a href=\"#\" class=\"ds-tab\">Portfolio</a><a href=\"#\" class=\"ds-tab\">Photos</a><a href=\"#\" class=\"ds-tab\">Blog</a><a href=\"#\" class=\"ds-tab\">Archive</a></nav>",
+      "css": ".ds-tabs { display: flex; align-items: end; gap: 3px; font-family: 'Archivo', 'PingFang SC', sans-serif; }\n.ds-tab { position: relative; padding: 7px 24px 6px; margin-bottom: -1px; border: 1px solid #d5d9d1; border-radius: 7px 9px 0 0; color: #55605b; background: #f4f1e8; font-size: 0.88rem; font-weight: 500; text-decoration: none; transition: transform 0.18s cubic-bezier(0.22, 1, 0.36, 1), background-color 0.18s cubic-bezier(0.22, 1, 0.36, 1), border-color 0.18s cubic-bezier(0.22, 1, 0.36, 1), color 0.18s cubic-bezier(0.22, 1, 0.36, 1); }\n.ds-tab:not([aria-current]):hover { transform: translateY(-2px); color: #1e2421; }\n.ds-tab:focus-visible { outline: 2px solid #2b5c9e; outline-offset: 3px; }\n.ds-tab[aria-current=\"page\"] { z-index: 1; color: #1e2421; border-top: 2px solid #c96442; border-bottom: none; padding-top: 8px; padding-bottom: 8px; background: #faf8f3; }"
+    },
+    {
+      "name": "Search Trigger Button",
+      "kind": "button",
+      "refersTo": "button-primary",
+      "description": "Blueprint-bordered trigger button used for search invocation, lightbox close, and TOC drawer toggle.",
+      "html": "<button type=\"button\" class=\"ds-btn-primary\"><svg width=\"18\" height=\"18\" viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"1.5\" stroke-linecap=\"round\" stroke-linejoin=\"round\" aria-hidden=\"true\"><path d=\"M20.5 20.5l-5-5 M18 10.5a7.5 7.5 0 1 1-15 0 7.5 7.5 0 0 1 15 0Z\"/></svg><span>搜索</span><kbd>/</kbd></button>",
+      "css": ".ds-btn-primary { display: inline-flex; align-items: center; justify-content: center; gap: 7px; padding: 6px 11px; min-height: 36px; border: 1px solid rgba(43, 92, 158, 0.22); background: #faf8f3; border-radius: 3px; font-family: 'Archivo', 'PingFang SC', sans-serif; font-size: 0.86rem; font-weight: 500; color: #2b5c9e; cursor: pointer; }\n.ds-btn-primary kbd { font-family: 'JetBrains Mono', ui-monospace, monospace; font-size: 0.72rem; color: #55605b; border: 1px solid rgba(30, 36, 33, 0.10); border-radius: 2px; padding: 0 4px; margin-left: 13px; }\n.ds-btn-primary:hover { color: #1f467c; border-color: #2b5c9e; }\n.ds-btn-primary:focus-visible { outline: 2px solid #2b5c9e; outline-offset: 3px; }\n.ds-btn-primary:active { transform: translateY(1px); }"
+    },
+    {
+      "name": "Icon Control Button",
+      "kind": "button",
+      "refersTo": "button-icon",
+      "description": "Square 36px utility button for theme toggle, GitHub link, menu drawer, and dialog close.",
+      "html": "<button type=\"button\" class=\"ds-btn-icon\" aria-label=\"切换深色模式\"><svg width=\"18\" height=\"18\" viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"1.5\" stroke-linecap=\"round\" stroke-linejoin=\"round\" aria-hidden=\"true\"><path d=\"M20.5 14A8.5 8.5 0 0 1 10 3a9 9 0 1 0 10.5 11Z\"/></svg></button>",
+      "css": ".ds-btn-icon { display: inline-flex; align-items: center; justify-content: center; width: 36px; height: 36px; border: 1px solid transparent; border-radius: 3px; background: transparent; color: #1e2421; cursor: pointer; }\n.ds-btn-icon:hover { background: #f4f1e8; border-color: rgba(30, 36, 33, 0.10); color: #1f467c; }\n.ds-btn-icon:focus-visible { outline: 2px solid #2b5c9e; outline-offset: 3px; }\n.ds-btn-icon:active { background: #e7e9e4; }"
+    },
+    {
+      "name": "Terracotta Status Seal",
+      "kind": "chip",
+      "refersTo": "seal-status",
+      "description": "High-contrast terracotta stamp reserved exclusively for project status badges.",
+      "html": "<span class=\"ds-seal\">ACTIVE</span>",
+      "css": ".ds-seal { display: inline-block; padding: 2px 6px; border: 1px solid #c96442; border-radius: 2px; color: #944125; font-family: 'Archivo', 'PingFang SC', sans-serif; font-size: 0.7rem; font-weight: 600; line-height: 1.3; }"
+    },
+    {
+      "name": "Log Colophon & Category Pill",
+      "kind": "chip",
+      "refersTo": "badge-colophon",
+      "description": "Monospace masthead entry counter paired with a subtle category pill badge.",
+      "html": "<div class=\"ds-chip-row\"><span class=\"ds-colophon\">LOG · 12</span><span class=\"ds-pill\">Engineering</span></div>",
+      "css": ".ds-chip-row { display: inline-flex; align-items: center; gap: 8px; }\n.ds-colophon { font-family: 'JetBrains Mono', ui-monospace, monospace; font-size: 0.72rem; letter-spacing: 0.04em; color: #2b5c9e; padding: 4px 8px; border: 1px solid rgba(43, 92, 158, 0.22); border-radius: 2px; background: #f3f7fc; font-variant-numeric: tabular-nums; }\n.ds-pill { font-family: 'Archivo', 'PingFang SC', sans-serif; padding: 2px 7px; line-height: 1.3; border: 1px solid rgba(30, 36, 33, 0.10); border-radius: 2px; color: #55605b; background: #faf8f3; font-size: 0.73rem; }"
+    },
+    {
+      "name": "Blueprint Search Input",
+      "kind": "input",
+      "refersTo": "input-search",
+      "description": "Composite search bar linking a cobalt search glyph, transparent field, and submit button.",
+      "html": "<form class=\"ds-search-form\" role=\"search\"><svg width=\"22\" height=\"22\" viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"1.5\" stroke-linecap=\"round\" stroke-linejoin=\"round\" aria-hidden=\"true\"><path d=\"M20.5 20.5l-5-5 M18 10.5a7.5 7.5 0 1 1-15 0 7.5 7.5 0 0 1 15 0Z\"/></svg><input type=\"search\" aria-label=\"搜索关键词\" placeholder=\"输入标题、分类或标签\" /><button type=\"submit\" class=\"ds-search-submit\">搜索</button></form>",
+      "css": ".ds-search-form { display: flex; align-items: center; gap: 12px; background: #faf8f3; border: 1px solid rgba(43, 92, 158, 0.22); padding: 7px 8px 7px 14px; color: #2b5c9e; }\n.ds-search-form input { flex: 1; min-width: 0; min-height: 34px; border: 0; background: transparent; color: #1e2421; font-family: 'Archivo', 'PingFang SC', sans-serif; font-size: 0.94rem; caret-color: #2b5c9e; }\n.ds-search-form input::placeholder { color: #55605b; }\n.ds-search-form input:focus-visible { outline: 2px solid #2b5c9e; outline-offset: 3px; }\n.ds-search-form:focus-within { border-color: #2b5c9e; }\n.ds-search-submit { display: inline-flex; align-items: center; justify-content: center; padding: 6px 11px; min-height: 36px; border: 1px solid rgba(43, 92, 158, 0.22); background: #faf8f3; border-radius: 3px; font-family: 'Archivo', 'PingFang SC', sans-serif; font-size: 0.85rem; font-weight: 500; color: #2b5c9e; cursor: pointer; }\n.ds-search-submit:hover { color: #1f467c; border-color: #2b5c9e; }\n.ds-search-submit:focus-visible { outline: 2px solid #2b5c9e; outline-offset: 3px; }"
+    },
+    {
+      "name": "Blueprint Project Card",
+      "kind": "card",
+      "refersTo": "card-project",
+      "description": "Two-zone technical specification sheet pairing a 12px gridded schematic drawing with Tech/Scope rows and isolated repo links.",
+      "html": "<article class=\"ds-project\"><div class=\"ds-project-art\"><svg class=\"ds-drawing\" viewBox=\"0 0 160 108\" aria-hidden=\"true\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"1.1\" stroke-linejoin=\"round\"><g opacity=\".45\" stroke-dasharray=\"3 4\"><path d=\"M12 64h136M79 5v92\"/></g><path d=\"m36 38 44-21 44 21-44 22zM36 38v8l44 22 44-22v-8M80 60v8m-44-15 44 22 44-22M36 60l44 22 44-22\"/><path opacity=\".55\" d=\"M29 81v14m101-14v14M28 91h102m-101 3 6-6m89 6 6-6M18 32v34m-4-31 8-4m-8 36 8-4\"/></svg></div><div class=\"ds-project-copy\"><div class=\"ds-card-title\"><h3><a href=\"#\" class=\"ds-stretched\">Fieldbook Theme</a></h3><span class=\"ds-seal\">SHIPPED</span></div><p>A tactile three-ring NotionNext theme with blueprint project specs and glassine contact sleeves.</p><dl class=\"ds-spec\"><dt>Tech</dt><dd>Next.js · React · CSS</dd><dt>Scope</dt><dd>Theme Architecture</dd></dl><div class=\"ds-project-links\"><a href=\"#\">Repository <svg width=\"13\" height=\"13\" viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"1.5\" stroke-linecap=\"round\" stroke-linejoin=\"round\" aria-hidden=\"true\"><path d=\"M5 19 19 5M7 5h12v12\"/></svg></a><a href=\"#\">Live Demo <svg width=\"13\" height=\"13\" viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"1.5\" stroke-linecap=\"round\" stroke-linejoin=\"round\" aria-hidden=\"true\"><path d=\"M5 19 19 5M7 5h12v12\"/></svg></a></div></div></article>",
+      "css": ".ds-project { position: relative; display: grid; grid-template-columns: minmax(75px, 0.55fr) minmax(0, 1.5fr); border: 1px solid rgba(43, 92, 158, 0.22); border-radius: 2px; background: #f3f7fc; box-shadow: 0 6px 20px -8px rgba(30, 36, 33, 0.08); color: #1e2421; }\n.ds-project:hover, .ds-project:focus-within { border-color: #2b5c9e; }\n.ds-project-art { display: grid; place-items: center; min-width: 0; padding: 10px; border-right: 1px solid rgba(43, 92, 158, 0.22); color: #2b5c9e; background-image: linear-gradient(rgba(43, 92, 158, 0.045) 1px, transparent 1px), linear-gradient(90deg, rgba(43, 92, 158, 0.045) 1px, transparent 1px); background-size: 12px 12px; }\n.ds-drawing { width: 100%; max-width: 160px; height: auto; color: #2b5c9e; }\n.ds-project-copy { display: flex; flex-direction: column; gap: 8px; padding: 15px 18px; min-width: 0; }\n.ds-card-title { display: flex; align-items: baseline; justify-content: space-between; gap: 7px; flex-wrap: wrap; }\n.ds-card-title h3 { margin: 0; font-family: 'Archivo', 'PingFang SC', sans-serif; font-weight: 600; font-size: 1.19rem; line-height: 1.19; letter-spacing: -0.02em; color: #2b5c9e; }\n.ds-stretched { color: inherit; text-decoration: none; }\n.ds-stretched::after { content: ''; position: absolute; inset: 0; }\n.ds-stretched:focus-visible { outline: 2px solid #2b5c9e; outline-offset: 3px; }\n.ds-project-copy p { margin: 0; font-family: 'Source Serif 4', 'Noto Serif SC', Georgia, serif; color: #55605b; font-size: 0.94rem; line-height: 1.5; display: -webkit-box; -webkit-box-orient: vertical; -webkit-line-clamp: 2; overflow: hidden; }\n.ds-spec { display: grid; grid-template-columns: auto 1fr; margin: auto 0 0; font-size: 0.78rem; color: #1e2421; }\n.ds-spec dt, .ds-spec dd { padding: 4px 0; border-top: 1px solid rgba(43, 92, 158, 0.22); }\n.ds-spec dt { font-family: 'JetBrains Mono', ui-monospace, monospace; color: #2b5c9e; padding-right: 12px; }\n.ds-spec dd { min-width: 0; margin: 0; font-family: 'Archivo', 'PingFang SC', sans-serif; }\n.ds-project-links { display: flex; flex-wrap: wrap; gap: 5px; }\n.ds-project-links a { position: relative; z-index: 1; display: inline-flex; align-items: center; gap: 6px; padding: 4px 7px; border: 1px solid rgba(43, 92, 158, 0.22); color: #2b5c9e; background: #f3f7fc; border-radius: 2px; font-family: 'Archivo', 'PingFang SC', sans-serif; font-size: 0.73rem; text-decoration: none; }\n.ds-project-links a:hover { border-color: #2b5c9e; color: #1f467c; }\n.ds-project-links a:focus-visible { outline: 2px solid #2b5c9e; outline-offset: 3px; }\n.ds-seal { padding: 2px 6px; border: 1px solid #c96442; border-radius: 2px; color: #944125; font-family: 'Archivo', 'PingFang SC', sans-serif; font-size: 0.7rem; font-weight: 600; line-height: 1.3; }"
+    },
+    {
+      "name": "Glassine Photo Sleeve",
+      "kind": "card",
+      "refersTo": "card-photo",
+      "description": "Translucent protective photo sleeve with 16:10 inner frame, bold caption, and tabular frame stamps.",
+      "html": "<button type=\"button\" class=\"ds-sleeve\"><span class=\"ds-mount\"><svg width=\"24\" height=\"24\" viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"1.5\" stroke-linecap=\"round\" stroke-linejoin=\"round\" aria-hidden=\"true\"><path d=\"M21 12a9 9 0 1 1-18 0 9 9 0 0 1 18 0ZM12 3l5 9m3-5H10m10 9-5-9m-3 14-5-9m-3 5h10M4 8l5 9\"/></svg></span><span class=\"ds-photo-caption\"><strong>Kyoto Rainy Tram</strong></span><span class=\"ds-stamps\"><span class=\"ds-code\">FRAME 04</span><time>2026-03-14</time><span>Kyoto</span></span></button>",
+      "css": ".ds-sleeve { display: flex; flex-direction: column; text-align: left; padding: 6px 6px 8px; width: 220px; border: 1px solid rgba(30, 36, 33, 0.10); border-radius: 2px; background: color-mix(in srgb, #faf8f3 92%, transparent); box-shadow: 0 6px 20px -8px rgba(30, 36, 33, 0.08); color: #1e2421; cursor: pointer; transition: transform 0.22s cubic-bezier(0.22, 1, 0.36, 1), border-color 0.22s cubic-bezier(0.22, 1, 0.36, 1); }\n.ds-sleeve:hover { transform: translateY(-2px); border-color: rgba(43, 92, 158, 0.22); }\n.ds-sleeve:focus-visible { outline: 2px solid #2b5c9e; outline-offset: 3px; }\n.ds-mount { display: grid; place-items: center; width: 100%; aspect-ratio: 16 / 10; border: 1px solid rgba(30, 36, 33, 0.10); background: #f4f1e8; color: #55605b; }\n.ds-photo-caption { margin: 8px 4px 0; font-family: 'Archivo', 'PingFang SC', sans-serif; font-size: 0.91rem; line-height: 1.3; }\n.ds-photo-caption strong { font-weight: 550; }\n.ds-stamps { display: flex; flex-wrap: wrap; gap: 3px 9px; margin: 4px 4px 0; font-family: 'Archivo', 'PingFang SC', sans-serif; font-size: 0.7rem; color: #55605b; }\n.ds-stamps :first-child { color: #2b5c9e; }\n.ds-code, .ds-stamps time { font-family: 'JetBrains Mono', ui-monospace, monospace; font-variant-numeric: tabular-nums; }"
+    },
+    {
+      "name": "Grid-Ruled Essay Folio",
+      "kind": "card",
+      "refersTo": "card-essay",
+      "description": "Hairline-ruled article summary cell pairing monospace date, category pill, display title, and serif excerpt.",
+      "html": "<article class=\"ds-essay\"><div class=\"ds-meta\"><time>2026-04-02</time><span class=\"ds-pill\">Systems</span></div><h3><a href=\"#\" class=\"ds-essay-link\">Designing Legible Software Manuals</a></h3><p>Why physical stationery metaphors work best when they organize navigation without obstructing long-form prose.</p></article>",
+      "css": ".ds-essay { position: relative; padding: 20px 16px 25px; border-top: 1px solid rgba(30, 36, 33, 0.10); border-bottom: 1px solid rgba(30, 36, 33, 0.10); background: color-mix(in srgb, #faf8f3 82%, transparent); color: #1e2421; }\n.ds-meta { display: flex; align-items: center; flex-wrap: wrap; gap: 7px 12px; color: #55605b; font-size: 0.78rem; }\n.ds-meta time { font-family: 'JetBrains Mono', ui-monospace, monospace; font-variant-numeric: tabular-nums; }\n.ds-pill { font-family: 'Archivo', 'PingFang SC', sans-serif; padding: 2px 7px; line-height: 1.3; border: 1px solid rgba(30, 36, 33, 0.10); border-radius: 2px; color: #55605b; background: #faf8f3; font-size: 0.73rem; }\n.ds-essay h3 { margin: 12px 0 8px; font-family: 'Archivo', 'PingFang SC', sans-serif; font-weight: 600; font-size: 1.3rem; line-height: 1.19; letter-spacing: -0.02em; }\n.ds-essay-link { color: inherit; text-decoration: none; }\n.ds-essay-link::after { content: ''; position: absolute; inset: 0; }\n.ds-essay:hover h3 { color: #2b5c9e; }\n.ds-essay-link:focus-visible { outline: 2px solid #2b5c9e; outline-offset: 3px; }\n.ds-essay p { margin: 0; font-family: 'Source Serif 4', 'Noto Serif SC', Georgia, serif; color: #55605b; font-size: 0.94rem; line-height: 1.5; display: -webkit-box; -webkit-box-orient: vertical; -webkit-line-clamp: 2; overflow: hidden; }"
+    },
+    {
+      "name": "Matte-Nickel Binder Ring",
+      "kind": "custom",
+      "refersTo": "binder-ring",
+      "description": "Left-gutter ring hardware with punched sage-linen hole, D-loop metal ring, and specular highlight arc (3 rings on overview, 5 on articles).",
+      "html": "<div class=\"ds-spine-sample\"><svg class=\"ds-ring-svg\" viewBox=\"0 0 44 20\" fill=\"none\" aria-hidden=\"true\"><circle cx=\"31\" cy=\"10\" r=\"5.5\" class=\"ds-ring-hole\"/><path d=\"M5 10.5C5 6.8 11 4.5 21 4.5C27.5 4.5 31 6.5 31 9.5C31 12.2 27.5 14 21 14C12 14 6.5 12.5 5 10.5Z\" class=\"ds-ring-metal\"/><path d=\"M8 8.2C11.5 6.5 20.5 6 26.8 7.1\" class=\"ds-ring-glint\"/></svg></div>",
+      "css": ".ds-spine-sample { display: flex; align-items: center; justify-content: flex-end; width: 42px; height: 48px; border-right: 1px solid rgba(30, 36, 33, 0.10); background: #faf8f3; }\n.ds-ring-svg { width: 44px; height: 22px; margin-right: -6px; overflow: visible; }\n.ds-ring-hole { fill: #e7e9e4; stroke: #d5d9d1; stroke-width: 1.2; }\n.ds-ring-metal { fill: #d6dad4; stroke: #838b82; stroke-width: 1.25; }\n.ds-ring-glint { stroke: #f7f8f5; stroke-width: 1.3; stroke-linecap: round; }"
+    }
+  ],
+  "narrative": {
+    "northStar": "Field Explorer's Ring-Bound Fieldbook",
+    "overview": "Every pillar of JAY's personal NotionNext publication—shipped software projects (Portfolio), original photography collections (Photos), and software engineering essays (Blog)—is bound as distinct, crisp inserts inside a single flat-lay ring-bound engineering fieldbook. Rather than relying on generic SaaS card grids or dark, distressed vintage leather skeuomorphism, the system adopts a light, breathable architectural stationery register: a soft sage-linen perimeter (`#e7e9e4`), slender matte-nickel left-gutter binder rings, warm gridded cotton paper (`#faf8f3`), technical blueprint cobalt (`#2b5c9e`), and restrained terracotta indexing stamps (`#c96442`).\n\nWhile browsing surfaces (Overview, Portfolio, Photos, Blog, Archive) foreground tactile paper metaphors—top divider tabs, blueprint specification sheets, translucent glassine photo sleeves, and an L3 frosted-glass Loupe Lightbox—long-form articles (`LayoutSlug`) shed decorative framing to center an uncrowded `72ch` serif reading column alongside a sticky table-of-contents rail. A matching Night Fieldbook dark mode (`#1b1f1c` matte dark paper inside a `#121513` rim) preserves legibility and spatial discipline across day and night reading.\n\nNote on build evolution: early concept comps explored a dark slate canvas (`#232a27`), deeper paper (`#f5f1e6`), and `#1f4e8c` / `#c85a32` accents, while the surface brief recorded `#131614` for the dark rim; per user refinement toward a lighter, cleaner aesthetic and the final shipped implementation in `themes/fieldbook/style.js`, the live system settles on `#e7e9e4` / `#faf8f3` / `#2b5c9e` / `#c96442` in light mode and `#121513` for the dark rim.",
+    "keyCharacteristics": [
+      "Light sage-linen binding frame (`#e7e9e4`) surrounding a `24px × 24px` fine-grid warm cotton sheet (`#faf8f3`) with `1px` structural hairlines (`rgba(30, 36, 33, 0.10)`).",
+      "Three co-equal media idioms on one page: folded blueprint spec sheets (`#f3f7fc`), translucent glassine photo sleeves (`92%` paper mix), and grid-ruled essay folios (`82%` paper mix).",
+      "Slender matte-nickel binder hardware along the left desktop gutter (`3` rings on overview and index pages, `5` rings on individual article pages).",
+      "Crisp architectural stationery corners (`2px`–`5px`), asymmetric index tabs (`7px 9px 0 0`), and a single restrained ambient drop shadow (`0 6px 20px -8px rgba(30, 36, 33, 0.08)`).",
+      "Dual-mode palette pairing light cotton paper with a calibrated Night Fieldbook dark mode (`#1b1f1c` sheet, `#78a9ff` blueprint line, `#e07b58` terracotta).",
+      "Physical-causality motion (`cubic-bezier(0.22, 1, 0.36, 1)`) restricted to subtle `-2px` tab/sleeve lifts and disclosure rotation, completely disabled under `prefers-reduced-motion: reduce`."
+    ],
+    "rules": [
+      {
+        "name": "The Airy Linen & Cotton Paper Rule",
+        "body": "Keep the outer perimeter in light sage-linen (#e7e9e4, or #121513 in Night Fieldbook) and the bound sheet in crisp warm cotton (#faf8f3, or #1b1f1c in dark mode) with faint blueprint grid hairlines (rgba(43, 92, 158, 0.045)). Never wrap the sheet in heavy dark leather or distressed paper textures that crowd technical reading.",
+        "section": "colors"
+      },
+      {
+        "name": "The Blueprint vs. Terracotta Split Rule",
+        "body": "Reserve Blueprint Cobalt (#2b5c9e, #78a9ff dark) for engineering specs, links, colophons, focus outlines, and interactive triggers; reserve Terracotta Stamp (#c96442, #e07b58 dark; seal text #944125, #f29673 dark) strictly for the active top divider tab (border-top: 2px solid) and project status seals. Never mix terracotta onto ordinary text links or body buttons.",
+        "section": "colors"
+      },
+      {
+        "name": "The Three-Voice Paper Hierarchy Rule",
+        "body": "Use Archivo (500–700, -0.02em to -0.04em tracking) for display headlines, navigation tabs, and section titles; use Source Serif 4 (400, 1.75 line-height in long-form reading, 1.5 in card excerpts) for body prose; and use JetBrains Mono with tabular-nums strictly for dates, frame numbers, log counts, spec labels, and code blocks.",
+        "section": "typography"
+      },
+      {
+        "name": "The Three-Pillar Spread & Reading Mode Shift Rule",
+        "body": "Present Portfolio (3 project cards) and Photos (4 contact-sheet pockets) as a side-by-side 2-column open spread at >= 1024px separated by a 1px central vertical rule, anchored by a 3-column Latest Essays band below; on individual post pages (ArticleView), collapse multi-column showcase chrome into a single 72ch calm reading column (paired with a sticky 15rem TOC rail on desktop).",
+        "section": "layout"
+      },
+      {
+        "name": "The Honest Dashed Slot Rule",
+        "body": "When a Notion category or overview photo pocket has fewer entries than its frame expects, render dashed-rule empty slots (1px dashed) with clear status copy or reserved contact-sheet sleeves (fb-pocket-empty) rather than fabricating placeholder works or hiding the binder structure.",
+        "section": "layout"
+      },
+      {
+        "name": "The Paper-And-Hairline Hierarchy Rule",
+        "body": "Convey surface depth primarily through crisp 1px structural hairlines (rgba(30, 36, 33, 0.10) and rgba(43, 92, 158, 0.22)), translucent paper layering (color-mix at 92% for glassine sleeves and 82% for essay rows), and one restrained ambient drop shadow (0 6px 20px -8px rgba(30, 36, 33, 0.08)). Never use heavy multi-layer drop shadows, hard neobrutalist offsets, or glowing borders; reserve backdrop-filter: blur(10px) exclusively for the L3 Loupe Lightbox backdrop.",
+        "section": "elevation"
+      },
+      {
+        "name": "The Sharp Stationery Corner Rule",
+        "body": "Keep paper cards, badges, and project link chips crisp at 2px radius, interactive buttons and pagers at 3px, modal panels at 4px, and the main sheet at 5px. Reserve asymmetric 7px 9px 0 0 ears strictly for top binder index tabs, and keep filter selects flush (0px radius, bottom hairline only).",
+        "section": "shapes"
+      },
+      {
+        "name": "The Physical-Causality Motion Rule",
+        "body": "Interactive movement mimics light paper and hardware mechanics using exponential ease-out (cubic-bezier(0.22, 1, 0.36, 1)): inactive divider tabs and non-empty photo sleeves lift translateY(-2px) on pointer hover (0.18s / 0.22s), and archive year disclosures rotate their + icon 45deg. Under prefers-reduced-motion: reduce, strip all animations, transitions, and static/hover transforms.",
+        "section": "components"
+      },
+      {
+        "name": "The Independent Link Hit-Area Rule",
+        "body": "Stretch card-level navigation to fill the card via a pseudo-element on the primary title link (.fb-stretched::after), while lifting secondary Repository / Live Demo links above it (position: relative; z-index: 1) with stopPropagation so blueprint cards remain cleanly clickable without nested-anchor conflicts.",
+        "section": "components"
+      }
+    ],
+    "dos": [
+      "**Do** keep every surface inside the `24px × 24px` cotton grid sheet (`#faf8f3` light / `#1b1f1c` dark) framed by the quiet sage-linen rim (`#e7e9e4` light / `#121513` dark).",
+      "**Do** pair Blueprint Cobalt (`#2b5c9e`) strictly with engineering specs, links, colophon badges, focus rings, and interactive triggers, while reserving Terracotta (`#c96442` / `#944125`) strictly for the active divider tab bar and project status seals.",
+      "**Do** enforce the three-font contract: `Archivo` for headings/UI labels, `Source Serif 4` for essay prose and summaries (`72ch` max measure in reading mode), and `JetBrains Mono` with `tabular-nums` for dates, frames, spec keys, and code.",
+      "**Do** render honest `1px dashed` empty slots or reserved photo pockets when Notion categories are sparse rather than hiding structural pillars or fabricating content.",
+      "**Do** keep all overlays (`LoupeLightbox`, `SearchOverlay`, mobile TOC drawer) built on native `<dialog>` with scroll lock, `Esc` dismissal, and focus restoration to the invoking control."
+    ],
+    "donts": [
+      "**Don't** introduce heavy dark-leather textures, multi-layered drop shadows, hard neobrutalist offsets, or large pill border radii (`> 5px` outside the `7px 9px 0 0` divider tabs).",
+      "**Don't** trap long-form reading inside split grids, blueprint boxes, or heavy card chrome; `LayoutSlug` prose must breathe in a clean `72ch` single column.",
+      "**Don't** expose decorative left-gutter binder rings or the header `LOG` colophon below `768px`, where horizontal margin belongs to readable copy.",
+      "**Don't** apply terracotta to general text links, body buttons, or photo stamps, and don't add floating eyebrow kickers above section headings.",
+      "**Don't** ship hover transforms or animations that ignore `@media (prefers-reduced-motion: reduce)`."
+    ]
+  }
+}

@@ -1,35 +1,72 @@
 /**
  * @author https://github.com/txs
- * 通用 Mac 风格代码块样式 (NotionNext Universal)
- **/
+ * Shared NotionNext code blocks, collapse controls and code preview.
+ */
 
-/* 1. Mac 窗口容器样式 */
+html {
+  --notion-code-paper: #faf8f3;
+  --notion-code-surface: #f6f7f9;
+  --notion-code-ink: #1e2421;
+  --notion-code-muted: #55605b;
+  --notion-code-line: rgba(30, 36, 33, 0.16);
+  --notion-code-accent: #2b5c9e;
+  --notion-code-hover: #edf3fb;
+  --notion-code-gutter: #64706a;
+  --notion-code-comment: #5c6862;
+  --notion-code-punctuation: #3d4742;
+  --notion-code-value: #0e6027;
+  --notion-code-string: #1d4e89;
+  --notion-code-operator: #7c4a03;
+  --notion-code-keyword: #944125;
+  --notion-code-function: #6b2d8b;
+  --notion-code-scrim: rgba(231, 233, 228, 0.58);
+  --notion-code-shadow: rgba(30, 36, 33, 0.22);
+  --notion-code-scheme: light;
+}
+
+html.dark {
+  --notion-code-paper: #1b1f1c;
+  --notion-code-surface: #222723;
+  --notion-code-ink: #edf0ec;
+  --notion-code-muted: #a4afa9;
+  --notion-code-line: rgba(255, 255, 255, 0.14);
+  --notion-code-accent: #78a9ff;
+  --notion-code-hover: #182230;
+  --notion-code-gutter: #848f89;
+  --notion-code-comment: #8b9690;
+  --notion-code-punctuation: #c3ccc7;
+  --notion-code-value: #7ee787;
+  --notion-code-string: #a5d6ff;
+  --notion-code-operator: #e5c07b;
+  --notion-code-keyword: #f29673;
+  --notion-code-function: #ffd479;
+  --notion-code-scrim: rgba(14, 17, 15, 0.62);
+  --notion-code-shadow: rgba(0, 0, 0, 0.55);
+  --notion-code-scheme: dark;
+}
+
+.code-toolbar,
+pre.notion-code:not(.language-mermaid),
+.collapse-panel-wrapper {
+  min-width: 0;
+  border: 1px solid var(--fb-line, var(--notion-code-line));
+  border-radius: 8px;
+  background: var(--fb-paper-soft, var(--notion-code-surface)) !important;
+  color: var(--fb-ink, var(--notion-code-ink)) !important;
+  box-shadow: none;
+}
+
 .code-toolbar {
   position: relative;
   width: 100%;
   margin: 1rem 0;
-  border-radius: 14px;
-  border: 1px solid rgba(0, 0, 0, 0.1);
-  background: rgba(27, 28, 32, 0.94); /* 浅色模式下默认暗底 */
-  box-shadow: 0 1px 2px rgba(0, 0, 0, 0.12), 0 18px 44px rgba(0, 0, 0, 0.18);
-  overflow: hidden;
-  transition: box-shadow 0.3s ease, transform 0.3s ease;
 }
 
-/* 暗色模式适配 */
-html.dark .code-toolbar {
-  border-color: rgba(255, 255, 255, 0.12);
-  background: rgba(27, 28, 32, 0.72);
-  -webkit-backdrop-filter: saturate(140%) blur(12px);
-  backdrop-filter: saturate(140%) blur(12px);
-  box-shadow: 0 1px 2px rgba(0, 0, 0, 0.35), 0 18px 44px rgba(0, 0, 0, 0.45);
-}
-
-/* 2. Mac 三色点 */
+/* Optional Mac window dots. */
 .pre-mac {
   position: absolute;
   left: 12px;
-  top: 11px;
+  top: 13px;
   z-index: 13;
   display: flex;
   gap: 7px;
@@ -45,70 +82,99 @@ html.dark .code-toolbar {
 .pre-mac > span:nth-child(2) { background: #febc2e; }
 .pre-mac > span:nth-child(3) { background: #28c840; }
 
-/* 3. Toolbar 工具栏 (复制按钮、语言标签) */
-.code-toolbar > .toolbar {
+div.code-toolbar > .toolbar {
   position: absolute;
   top: 0;
   right: 0;
-  height: 34px;
+  height: 36px;
   display: flex;
   align-items: center;
   gap: 8px;
   padding: 0 10px;
   z-index: 12;
+  opacity: 1;
 }
 
-.code-toolbar .toolbar-item > button {
+.code-toolbar .toolbar-item > :is(button, a, span),
+.collapse-side-panel-button,
+.code-side-panel-copy,
+.code-side-panel-close {
+  padding: 6px 8px !important;
+  border: 1px solid var(--fb-line, var(--notion-code-line)) !important;
+  border-radius: 3px;
+  background: var(--fb-paper, var(--notion-code-paper)) !important;
+  color: var(--fb-ink, var(--notion-code-ink)) !important;
+  box-shadow: none !important;
   font-size: 12px !important;
   line-height: 1 !important;
-  padding: 6px 8px !important;
+  white-space: nowrap;
+}
+
+.code-toolbar .toolbar-item > :is(button, a, span) {
+  display: block;
   border-radius: 999px !important;
-  border: 1px solid rgba(255, 255, 255, 0.15) !important;
-  background: rgba(255, 255, 255, 0.1) !important;
-  color: rgba(255, 255, 255, 0.82) !important;
-  cursor: pointer;
-  transition: all 0.2s ease;
 }
 
-.code-toolbar .toolbar-item > button:hover {
-  background: rgba(255, 255, 255, 0.2) !important;
-  color: #fff !important;
+.code-toolbar .toolbar-item > :is(button, a):hover,
+.collapse-side-panel-button:hover,
+.code-side-panel-copy:hover,
+.code-side-panel-close:hover {
+  background: var(--fb-blueprint-bg, var(--notion-code-hover)) !important;
+  color: var(--fb-cobalt, var(--notion-code-accent)) !important;
 }
 
-/* 4. 代码正文排版 */
 pre.notion-code {
+  max-width: 100%;
+  max-height: none;
   font-size: 0.92em !important;
   line-height: 1.6 !important;
   margin: 0 !important;
-  padding: 46px 1.1rem 1rem !important;
-  border-radius: 0 !important;
-  border: none !important;
-  background: transparent !important;
-  color: rgba(255, 255, 255, 0.9) !important;
+  padding: 1.2rem 1.1rem !important;
   overflow: auto;
-  -webkit-overflow-scrolling: touch;
 }
 
-/* 5. 智能折叠 S1 极简 UI */
+.code-toolbar > pre.notion-code {
+  padding-top: 42px !important;
+  border: 0;
+  border-radius: inherit;
+}
+
+pre.notion-code.line-numbers {
+  padding-left: 3.6em !important;
+}
+
+/* Prism positions the gutter from the code element, below the toolbar padding. */
+pre.notion-code.line-numbers .line-numbers-rows {
+  top: 0;
+  left: -3.6em;
+  border-right: 1px solid var(--fb-line, var(--notion-code-line));
+}
+
+pre.notion-code.line-numbers .line-numbers-rows > span::before {
+  color: var(--notion-code-gutter) !important;
+}
+
+:is(.code-toolbar, pre.notion-code, .code-side-panel-code),
+:is(.code-toolbar, pre.notion-code, .code-side-panel-code) :is(pre, code, .token) {
+  text-shadow: none !important;
+}
+
+:is(.code-toolbar pre, pre.notion-code, .code-side-panel-code) > code:not(.language-mermaid) {
+  display: block;
+  padding: 0 !important;
+  background: transparent !important;
+  color: inherit !important;
+  font: inherit;
+  line-height: inherit;
+  white-space: inherit;
+}
+
 .collapse-wrapper {
   margin: 1rem 0;
 }
 
 .collapse-panel-wrapper {
   position: relative;
-  min-width: 0;
-  border-radius: 14px;
-  border: 1px solid rgba(0, 0, 0, 0.08);
-  background: rgba(255, 255, 255, 0.55);
-  -webkit-backdrop-filter: saturate(160%) blur(10px);
-  backdrop-filter: saturate(160%) blur(10px);
-  overflow: hidden;
-  transition: all 0.3s ease;
-}
-
-html.dark .collapse-panel-wrapper {
-  border-color: rgba(255, 255, 255, 0.12);
-  background: rgba(27, 28, 32, 0.6);
 }
 
 .collapse-header-row {
@@ -116,26 +182,30 @@ html.dark .collapse-panel-wrapper {
   align-items: center;
   min-width: 0;
   min-height: 36px;
+  border-bottom: 1px solid transparent;
+  border-radius: inherit;
+  background: var(--fb-paper, var(--notion-code-paper));
+}
+
+.collapse-panel-wrapper.is-expanded .collapse-header-row {
+  border-color: var(--fb-line, var(--notion-code-line));
 }
 
 .collapse-header {
   flex: 1 1 auto;
   min-width: 0;
-  height: 36px;
+  min-height: 36px;
   display: flex;
   align-items: center;
   justify-content: space-between;
+  gap: 8px;
   padding: 0 12px;
   cursor: pointer;
   user-select: none;
   border: none;
   background: transparent;
-  color: rgba(60, 60, 67, 0.6);
+  color: var(--fb-ink, var(--notion-code-ink));
   font: inherit;
-}
-
-html.dark .collapse-header {
-  color: rgba(235, 235, 245, 0.6);
 }
 
 .collapse-label {
@@ -149,46 +219,15 @@ html.dark .collapse-header {
 
 .collapse-side-panel-button {
   flex: 0 0 auto;
-  height: 26px;
   margin-right: 8px;
-  padding: 0 10px;
-  border: 1px solid rgba(60, 60, 67, 0.16);
-  border-radius: 8px;
-  background: rgba(60, 60, 67, 0.06);
-  color: rgba(60, 60, 67, 0.72);
-  font-size: 12px;
-  line-height: 1;
-  white-space: nowrap;
   cursor: pointer;
-  transition: background-color 0.2s ease, color 0.2s ease;
 }
 
-.collapse-side-panel-button:hover {
-  background: rgba(60, 60, 67, 0.12);
-  color: rgba(60, 60, 67, 0.92);
-}
-
-html.dark .collapse-side-panel-button {
-  border-color: rgba(235, 235, 245, 0.16);
-  background: rgba(235, 235, 245, 0.08);
-  color: rgba(235, 235, 245, 0.74);
-}
-
-html.dark .collapse-side-panel-button:hover {
-  background: rgba(235, 235, 245, 0.14);
-  color: rgba(235, 235, 245, 0.94);
-}
-
-@media (max-width: 1023px) {
-  .collapse-side-panel-button {
-    display: none;
-  }
-}
 .collapse-chevron {
+  flex: 0 0 auto;
   width: 18px;
   height: 18px;
   transition: transform 0.3s ease;
-  opacity: 0.8;
 }
 
 .collapse-panel-wrapper.is-expanded .collapse-chevron {
@@ -199,66 +238,41 @@ html.dark .collapse-side-panel-button:hover {
   min-width: 0;
   max-height: 0;
   overflow: hidden;
-  border-top: 1px solid rgba(0, 0, 0, 0.06);
   transition: max-height 0.32s ease;
-}
-
-html.dark .collapse-panel {
-  border-top-color: rgba(255, 255, 255, 0.08);
 }
 
 .collapse-panel.is-expanded {
   max-height: none;
+  overflow: visible;
 }
 
-/* 折叠块内只保留外层容器的边框、圆角和阴影 */
-.collapse-panel .code-toolbar,
-.collapse-panel pre.notion-code {
+.collapse-panel.is-transitioning {
+  overflow: hidden;
+}
+
+/* The collapse wrapper supplies the border around the header and code. */
+.collapse-panel .code-toolbar {
   width: 100%;
-  max-width: 100%;
-  min-width: 0;
-  margin: 0 !important;
-  border: 0 !important;
-  border-radius: 0 !important;
-  box-shadow: none !important;
-  background: rgba(27, 28, 32, 0.94) !important;
-  color: rgba(255, 255, 255, 0.9) !important;
+  margin: 0;
+  border: 0;
+  border-radius: 0;
 }
 
-html.dark .collapse-panel .code-toolbar,
-html.dark .collapse-panel pre.notion-code {
-  background: rgba(27, 28, 32, 0.72) !important;
-  -webkit-backdrop-filter: saturate(140%) blur(12px);
-  backdrop-filter: saturate(140%) blur(12px);
-}
-
-.collapse-panel .code-toolbar > pre.notion-code {
-  max-width: 100%;
-  margin: 0 !important;
-  border: 0 !important;
-  border-radius: 0 !important;
-  box-shadow: none !important;
-}
-
-.collapse-panel pre.notion-code > code {
-  background: transparent !important;
-  color: inherit !important;
-  text-shadow: none !important;
-}
-
-.collapse-header:focus-visible,
-.collapse-side-panel-button:focus-visible,
-.code-side-panel-copy:focus-visible,
-.code-side-panel-close:focus-visible {
-  outline: 2px solid rgba(66, 153, 225, 0.9);
+:is(.collapse-header, .collapse-side-panel-button, .code-side-panel-copy,
+  .code-side-panel-close, .code-side-panel-code):focus-visible,
+.code-toolbar .toolbar-item > :is(button, a):focus-visible {
+  outline: 2px solid var(--fb-cobalt, var(--notion-code-accent));
   outline-offset: 2px;
 }
 
-/* 6. 桌面端代码侧栏预览 */
 .code-side-panel-root {
   position: fixed;
   inset: 0;
   z-index: 80;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: clamp(16px, 2.2vw, 32px);
   pointer-events: none;
 }
 
@@ -267,52 +281,57 @@ html.dark .collapse-panel pre.notion-code {
   inset: 0;
   padding: 0;
   border: 0;
-  background: rgba(12, 14, 18, 0);
+  background: var(--notion-code-scrim);
+  -webkit-backdrop-filter: blur(14px) saturate(140%);
+  backdrop-filter: blur(14px) saturate(140%);
   cursor: default;
   opacity: 0;
   pointer-events: auto;
-  transition: opacity 0.22s ease, background-color 0.22s ease;
+  transition: opacity 0.22s ease;
 }
 
 .code-side-panel-root.is-open .code-side-panel-backdrop {
-  background: rgba(12, 14, 18, 0.36);
   opacity: 1;
 }
 
 .code-side-panel-drawer {
-  position: absolute;
-  top: 0;
-  right: 0;
+  position: relative;
   z-index: 1;
   display: flex;
   flex-direction: column;
-  width: clamp(480px, 44vw, 760px);
-  max-width: calc(100vw - 64px);
-  height: 100dvh;
-  max-height: 100vh;
-  border-left: 1px solid rgba(255, 255, 255, 0.14);
-  background: #20232b;
-  box-shadow: -20px 0 48px rgba(0, 0, 0, 0.32);
-  color-scheme: dark;
+  width: min(1420px, 92vw);
+  height: min(920px, 90vh);
+  height: min(920px, 90dvh);
+  max-width: 92vw;
+  max-height: 90dvh;
+  border: 1px solid var(--fb-rim-seam, var(--notion-code-line));
+  border-radius: 6px;
+  background: var(--fb-paper, var(--notion-code-paper));
+  color: var(--fb-ink, var(--notion-code-ink));
+  box-shadow: 0 24px 64px -14px var(--notion-code-shadow);
+  color-scheme: var(--notion-code-scheme);
   opacity: 0;
   pointer-events: auto;
-  transform: translateX(24px);
-  transition: opacity 0.22s ease, transform 0.22s ease;
+  transform: scale(0.985) translateY(8px);
+  transition: opacity 0.22s ease, transform 0.22s var(--fb-ease, ease);
 }
 
 .code-side-panel-root.is-open .code-side-panel-drawer {
   opacity: 1;
-  transform: translateX(0);
+  transform: scale(1) translateY(0);
 }
 
 .code-side-panel-header {
   display: flex;
+  flex: 0 0 auto;
   align-items: center;
   justify-content: space-between;
   gap: 16px;
   min-height: 58px;
   padding: 12px 16px;
-  border-bottom: 1px solid rgba(255, 255, 255, 0.1);
+  border-bottom: 1px solid var(--fb-line, var(--notion-code-line));
+  border-radius: 5px 5px 0 0;
+  background: var(--fb-paper-soft, var(--notion-code-surface));
 }
 
 .code-side-panel-heading {
@@ -321,7 +340,7 @@ html.dark .collapse-panel pre.notion-code {
 
 .code-side-panel-title {
   overflow: hidden;
-  color: rgba(255, 255, 255, 0.92);
+  color: var(--fb-ink, var(--notion-code-ink));
   font-size: 13px;
   font-weight: 700;
   letter-spacing: 0.06em;
@@ -331,7 +350,7 @@ html.dark .collapse-panel pre.notion-code {
 
 .code-side-panel-meta {
   margin-top: 3px;
-  color: rgba(255, 255, 255, 0.48);
+  color: var(--fb-muted, var(--notion-code-muted));
   font-size: 12px;
 }
 
@@ -343,111 +362,92 @@ html.dark .collapse-panel pre.notion-code {
 
 .code-side-panel-copy,
 .code-side-panel-close {
-  height: 30px;
+  min-height: 30px;
   min-width: 48px;
-  padding: 0 10px;
-  border: 1px solid rgba(255, 255, 255, 0.14);
-  border-radius: 8px;
-  background: rgba(255, 255, 255, 0.08);
-  color: rgba(255, 255, 255, 0.82);
-  font-size: 12px;
-  line-height: 1;
-  white-space: nowrap;
   cursor: pointer;
-  transition: background-color 0.2s ease, color 0.2s ease;
-}
-
-.code-side-panel-copy:hover,
-.code-side-panel-close:hover {
-  background: rgba(255, 255, 255, 0.16);
-  color: #fff;
 }
 
 .code-side-panel-code {
   flex: 1 1 auto;
   min-width: 0;
-  margin: 0 !important;
-  padding: 18px !important;
-  border: 0 !important;
-  border-radius: 0 !important;
-  background: transparent !important;
-  color: rgba(255, 255, 255, 0.9) !important;
-  font-size: 0.9em !important;
-  line-height: 1.65 !important;
+  min-height: 0;
+  margin: 0;
+  padding: clamp(14px, 2vw, 24px);
+  color: var(--fb-ink, var(--notion-code-ink));
+  font: 0.9em/1.65 var(--fb-mono, ui-monospace, SFMono-Regular, Consolas, monospace);
+  white-space: pre;
   overflow: auto;
   overscroll-behavior: contain;
+  scrollbar-width: thin;
   scrollbar-gutter: stable;
 }
 
-.code-side-panel-code code {
+.code-side-panel-code::-webkit-scrollbar {
   display: block;
+}
+
+.code-side-panel-code:focus-visible {
+  outline-offset: -3px;
+}
+
+.code-side-panel-code > code {
   min-width: max-content;
-  color: inherit;
-  font-family: inherit;
-  white-space: pre;
 }
 
-html.dark .code-side-panel-drawer {
-  border-left-color: rgba(255, 255, 255, 0.14);
-  background: #17191f;
-  box-shadow: -18px 0 44px rgba(0, 0, 0, 0.42);
+:is(.code-toolbar, pre.notion-code, .code-side-panel-code) .token:is(.comment, .prolog, .doctype, .cdata) {
+  color: var(--notion-code-comment) !important;
 }
 
-@media (max-width: 1023px) {
+:is(.code-toolbar, pre.notion-code, .code-side-panel-code) .token.punctuation {
+  color: var(--notion-code-punctuation) !important;
+}
+
+:is(.code-toolbar, pre.notion-code, .code-side-panel-code) .token:is(.property, .tag, .boolean, .number, .constant, .symbol, .deleted) {
+  color: var(--notion-code-value) !important;
+}
+
+:is(.code-toolbar, pre.notion-code, .code-side-panel-code) .token:is(.selector, .attr-name, .string, .char, .builtin, .inserted) {
+  color: var(--notion-code-string) !important;
+}
+
+:is(.code-toolbar, pre.notion-code, .code-side-panel-code) .token:is(.operator, .entity, .url, .variable, .regex, .important) {
+  color: var(--notion-code-operator) !important;
+  background: transparent !important;
+}
+
+:is(.code-toolbar, pre.notion-code, .code-side-panel-code) .token:is(.atrule, .attr-value, .keyword) {
+  color: var(--notion-code-keyword) !important;
+}
+
+:is(.code-toolbar, pre.notion-code, .code-side-panel-code) .token:is(.function, .class-name) {
+  color: var(--notion-code-function) !important;
+}
+
+@media (width < 1024px) {
+  .collapse-side-panel-button,
+  .code-side-panel-root {
+    display: none;
+  }
+
   .collapse-wrapper {
     margin: 0.75rem 0;
   }
 
-  .collapse-header-row {
-    min-height: 34px;
-  }
-
   .collapse-header {
-    height: 34px;
     padding: 0 10px;
-  }
-
-  .collapse-label {
-    font-size: 12px;
-  }
-
-  .collapse-chevron {
-    width: 16px;
-    height: 16px;
   }
 
   .collapse-panel pre.notion-code {
     padding-right: 10px !important;
-    padding-left: 10px !important;
     font-size: 0.82rem !important;
-    line-height: 1.55 !important;
-  }
-
-  .code-side-panel-root {
-    display: none;
   }
 }
-/* 7. Prism 代码高亮补丁 (暗底优化) */
-.code-toolbar .token.comment,
-.code-toolbar .token.prolog,
-.code-toolbar .token.doctype,
-.code-toolbar .token.cdata { color: rgba(235, 235, 245, 0.46); }
-.code-toolbar .token.punctuation { color: rgba(235, 235, 245, 0.6); }
-.code-toolbar .token.property,
-.code-toolbar .token.tag,
-.code-toolbar .token.boolean,
-.code-toolbar .token.number,
-.code-toolbar .token.constant,
-.code-toolbar .token.symbol,
-.code-toolbar .token.deleted { color: #7ee787; }
-.code-toolbar .token.selector,
-.code-toolbar .token.attr-name,
-.code-toolbar .token.string,
-.code-toolbar .token.char,
-.code-toolbar .token.builtin,
-.code-toolbar .token.inserted { color: #a5d6ff; }
-.code-toolbar .token.atrule,
-.code-toolbar .token.attr-value,
-.code-toolbar .token.keyword { color: #ff7ab2; }
-.code-toolbar .token.function,
-.code-toolbar .token.class-name { color: #ffd479; }
+
+@media (prefers-reduced-motion: reduce) {
+  .collapse-panel,
+  .collapse-chevron,
+  .code-side-panel-backdrop,
+  .code-side-panel-drawer {
+    transition: none;
+  }
+}

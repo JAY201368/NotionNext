@@ -56,7 +56,9 @@ output/
 # sitemap
 /public/robots.txt
 /public/sitemap.xml
-/public/rss/*
+/public/rss/feed.xml
+/public/rss/atom.xml
+/public/rss/feed.json
 /sitemap.xml
 
 # yarn
