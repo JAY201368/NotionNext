@@ -145,11 +145,11 @@ export function Style() {
     .fb-notice { margin-bottom: 28px; padding: 6px 17px; background: var(--fb-paper-soft); border-block: 1px solid var(--fb-line); }
     .fb-project-grid,.fb-photo-grid,.fb-essay-grid { display: grid; grid-auto-rows: 1fr; }
     .fb-project-grid { gap: 12px; }
-    .fb-project { position: relative; display: grid; grid-template-columns: minmax(75px,.55fr) minmax(0,1.5fr); overflow: visible;
+    .fb-project { position: relative; display: grid; grid-template-columns: minmax(110px,.58fr) minmax(0,1.42fr); overflow: visible;
       border: 1px solid var(--fb-blue-line); border-radius: 2px; background: var(--fb-blueprint-bg); box-shadow: var(--fb-shadow); }
-    .fb-project-art { display: grid; place-items: center; min-width: 0; border-right: 1px solid var(--fb-blue-line); color: var(--fb-cobalt);
+    .fb-project-art { display: grid; place-items: center; min-width: 0; padding: 12px; border-right: 1px solid var(--fb-blue-line); color: var(--fb-cobalt);
       background-image: linear-gradient(var(--fb-grid) 1px,transparent 1px), linear-gradient(90deg,var(--fb-grid) 1px,transparent 1px); background-size: 12px 12px; }
-    .fb-project-art img { width: 100%; height: 100%; object-fit: cover; }
+    .fb-project-art img { width: 100%; max-height: 210px; height: auto; object-fit: contain; border-radius: 2px; }
     .fb-drawing { width: 100%; max-width: 160px; height: auto; color: var(--fb-cobalt); }
     .fb-project-copy { display: flex; flex-direction: column; align-items: stretch; gap: 8px; padding: 15px clamp(12px,1.3vw,21px); min-width: 0; }
     .fb-card-title { align-items: baseline; gap: 7px; flex-wrap: wrap; }
@@ -349,6 +349,13 @@ export function Style() {
       .fb-search-trigger kbd { display: none; }
       .fb-heading { gap: 5px; }
       .fb-action { font-size: .74rem; }
+      .fb-project { grid-template-columns: 52px minmax(0,1fr); gap: 10px 12px; padding: 14px; align-items: start; }
+      .fb-project-art { grid-column: 1; grid-row: 1; width: 52px; height: 52px; padding: 4px; border: 1px solid var(--fb-blue-line); border-radius: 3px; background-color: var(--fb-paper); overflow: hidden; }
+      .fb-project-art img { width: 100%; height: 100%; max-height: none; object-fit: contain; }
+      .fb-project-copy { display: contents; }
+      .fb-project-copy > .fb-card-title { grid-column: 2; grid-row: 1; align-self: center; }
+      .fb-project-copy > :not(.fb-card-title) { grid-column: 1 / -1; }
+      .fb-project-copy .fb-spec { margin-top: 2px; }
       .fb-photo-grid { gap: 8px; }
       .fb-inner > main { padding-bottom: 40px; }
       .fb-essay { padding-inline: 4px; }
