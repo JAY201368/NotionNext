@@ -29,16 +29,25 @@ export function Schematic() {
 }
 
 export function ProjectLinks({ ext }) {
+  const customLinks = Array.isArray(ext.links)
+    ? ext.links.map(item => [
+        textValue(item?.label || item?.name),
+        item?.url || item?.href
+      ])
+    : []
   const entries = [
     ['Repository', ext.github],
-    ['Live Demo', ext.demo]
-  ].filter(([, url]) => /^https?:\/\//i.test(textValue(url)))
+    ['Homepage', ext.homepage],
+    ['Live Demo', ext.demo],
+    ['小红书', ext.xhs || ext.xiaohongshu],
+    ...customLinks
+  ].filter(([label, url]) => label && /^https?:\/\//i.test(textValue(url)))
   if (!entries.length) return null
   return (
     <div className='fb-project-links'>
       {entries.map(([label, href]) => (
         <FieldLink
-          key={label}
+          key={`${label}-${href}`}
           href={href}
           onClick={event => event.stopPropagation()}
         >
