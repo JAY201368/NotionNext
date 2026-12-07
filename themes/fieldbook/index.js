@@ -243,7 +243,7 @@ export function LayoutIndex(props) {
             title='Blog'
             translation='最新文章'
             action='全部文章与归档'
-            href={links.Archive}
+            href={links.Blog}
           />
           <CardGrid kind='blog' posts={latest.slice(0, 6)} />
         </section>
