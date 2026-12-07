@@ -264,12 +264,12 @@ export function Style() {
     .fb-missing p { margin: 15px 0 24px; color: var(--fb-muted); }
     .fb-crumbs { display: flex; flex-wrap: wrap; gap: 7px; font-size: .8rem; color: var(--fb-muted); }
     .fb-crumbs a,.fb-meta a:hover { color: var(--fb-cobalt); }
-    .fb-article { margin: 0 auto; max-width: 1110px; }
+    .fb-article { margin: 0 auto; max-width: clamp(1040px,84vw,1380px); }
     .fb-article-head { padding: clamp(22px,3.5vw,48px) 0 24px; }
     .fb-title-icon { width: 1em; height: 1em; object-fit: contain; display: inline-block; vertical-align: -.08em; margin-right: .25em; }
-    .fb-article-head h1 { margin-bottom: 16px; max-width: 31em; }
-    .fb-reading-layout { display: grid; justify-content: center; grid-template-columns: minmax(0,72ch); font-family: var(--fb-body); font-size: clamp(1.06rem,1.3vw,1.2rem); }
-    .fb-reading { width: 100%; max-width: 72ch; min-width: 0; margin-inline: auto; font-family: var(--fb-body); font-size: clamp(1.06rem,1.3vw,1.2rem); line-height: 1.75; }
+    .fb-article-head h1 { margin-bottom: 16px; max-width: 34em; }
+    .fb-reading-layout { display: grid; justify-content: center; grid-template-columns: minmax(0,clamp(68ch,60vw,960px)); font-family: var(--fb-body); font-size: clamp(1.06rem,1.3vw,1.2rem); }
+    .fb-reading { width: 100%; max-width: min(100%,76ch); min-width: 0; margin-inline: auto; font-family: var(--fb-body); font-size: clamp(1.06rem,1.3vw,1.2rem); line-height: 1.75; }
     .fb-toc { display: none; font-family: var(--fb-display); border-top: 1px solid var(--fb-line); }
     .fb-toc h2 { font-size: .98rem; margin: 12px 0; }
     .fb-toc-links { display: grid; align-content: start; gap: 3px; }
@@ -332,9 +332,10 @@ export function Style() {
       #theme-fieldbook .fb-overview-blog .fb-essay-grid { grid-template-columns: 1fr; }
       #theme-fieldbook .fb-overview-blog .fb-essay { border-right: 0; padding-inline: 0; }
       .fb-section .fb-photo-grid { grid-template-columns: repeat(3,minmax(0,1fr)); }
-      .fb-with-toc { grid-template-columns: minmax(0,72ch) minmax(155px,15rem); align-items: start; gap: clamp(24px,4vw,70px); }
+      .fb-with-toc { grid-template-columns: minmax(0,2.45fr) minmax(200px,1fr); align-items: start; gap: clamp(24px,3.2vw,56px); }
+      .fb-with-toc .fb-reading { max-width: none; }
       .fb-mobile-toc { display: none; }
-      .fb-toc { display: block; position: sticky; top: 24px; max-height: calc(100vh - 48px); overflow-y: auto; }
+      .fb-toc { display: block; position: sticky; top: 24px; max-height: calc(100vh - 48px); padding-inline-end: 12px; overflow-y: auto; }
     }
     @media (max-width: 767px) {
       #theme-fieldbook { padding: 6px; --fb-gutter: clamp(14px,4.5vw,28px); --fb-margin: var(--fb-gutter); }
