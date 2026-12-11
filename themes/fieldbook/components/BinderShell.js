@@ -2,9 +2,13 @@ import BLOG from '@/blog.config'
 import { siteConfig } from '@/lib/config'
 import { useGlobal } from '@/lib/global'
 import { useRouter } from 'next/router'
+import { useEffect, useRef, useState } from 'react'
+import { flushSync } from 'react-dom'
 import {
+  dateLabel,
   isHomeMenuEntry,
   isProfileMenuEntry,
+  partitionSitePosts,
   postHref,
   postKind,
   textValue
@@ -110,6 +114,78 @@ function BinderSpine({ count = 3 }) {
     </div>
   )
 }
+
+function entryDay(day, timestamp) {
+  const dayLabel = dateLabel({ publishDay: day })
+  const parts = /^(\d{4})-(\d{1,2})-(\d{1,2})$/.exec(dayLabel)
+  if (parts) {
+    const [, year, month, dayOfMonth] = parts
+    const normalized = [year, month.padStart(2, '0'), dayOfMonth.padStart(2, '0')]
+      .join('-')
+    if (dateLabel({ publishDate: normalized }) === normalized) return normalized
+  }
+  return dateLabel({ publishDate: timestamp })
+}
+
+function ColophonCard({ library, links, notionConfig, onClose, onSearch }) {
+  const { portfolioPosts, blogPosts, photoPosts } = partitionSitePosts(
+    library,
+    notionConfig
+  )
+  let latest = ''
+  for (const post of library) {
+    const published = entryDay(post.publishDay, post.publishDate)
+    const edited = entryDay(post.lastEditedDay, post.lastEditedDate)
+    if (published > latest) latest = published
+    if (edited > latest) latest = edited
+  }
+
+  return (
+    <div
+      id='fb-colophon-card'
+      className='fb-colophon-card'
+      role='region'
+      aria-label='活页本索引概览'
+    >
+      <div className='fb-colophon-heading'>
+        <strong>FIELDBOOK INDEX</strong>
+        <span>{library.length} 条</span>
+      </div>
+      {[
+        ['Portfolio', '作品集', portfolioPosts.length],
+        ['Blog', '技术手记', blogPosts.length],
+        ['Photos', '照片集', photoPosts.length]
+      ].map(([name, label, count]) => (
+        <FieldLink
+          key={name}
+          href={links[name]}
+          className='fb-colophon-row'
+          onClick={onClose}
+        >
+          <span>
+            {name} · {label}
+          </span>
+          <span className='fb-code'>{count}</span>
+        </FieldLink>
+      ))}
+      {latest && (
+        <div className='fb-colophon-row fb-colophon-date'>
+          <span>最近更新</span>
+          <time dateTime={latest}>{latest}</time>
+        </div>
+      )}
+      <div className='fb-colophon-footer'>
+        <FieldLink href='/rss/feed.xml' onClick={onClose}>
+          RSS 订阅
+        </FieldLink>
+        <button type='button' onClick={onSearch} aria-haspopup='dialog'>
+          <kbd>/</kbd> 快速检索
+        </button>
+      </div>
+    </div>
+  )
+}
+
 export default function BinderShell({
   children,
   siteInfo,
@@ -121,6 +197,98 @@ export default function BinderShell({
   const { toggleDarkMode, isDarkMode } = useGlobal()
   const { links, library, openSearch } = useFieldbook()
   const router = useRouter()
+  const [colophonOpen, setColophonOpen] = useState(false)
+  const colophonRef = useRef(null)
+  const colophonTriggerRef = useRef(null)
+  const searchTriggerRef = useRef(null)
+  const sheetKey = router.asPath.split('#')[0]
+  const prevSheetKeyRef = useRef(sheetKey)
+  const enteredSheetKeyRef = useRef(null)
+  const didNavigate =
+    prevSheetKeyRef.current !== sheetKey ||
+    enteredSheetKeyRef.current === sheetKey
+
+  useEffect(() => {
+    if (prevSheetKeyRef.current !== sheetKey) {
+      prevSheetKeyRef.current = sheetKey
+      // Keep the entrance class across rerenders of the same mounted sheet.
+      enteredSheetKeyRef.current = sheetKey
+    }
+  }, [sheetKey])
+
+  useEffect(() => {
+    if (!colophonOpen) return
+    const close = () => setColophonOpen(false)
+    function dismissOutside(event) {
+      if (
+        !colophonRef.current?.contains(event.target) &&
+        !event.target.closest?.('dialog[open]')
+      )
+        close()
+    }
+    function dismissOnEscape(event) {
+      if (
+        event.key !== 'Escape' ||
+        event.defaultPrevented ||
+        event.target.closest?.('dialog[open]')
+      )
+        return
+      event.preventDefault()
+      event.stopPropagation()
+      close()
+      colophonTriggerRef.current?.focus({ preventScroll: true })
+    }
+
+    document.addEventListener('pointerdown', dismissOutside)
+    document.addEventListener('keydown', dismissOnEscape)
+    router.events.on('routeChangeStart', close)
+    return () => {
+      document.removeEventListener('pointerdown', dismissOutside)
+      document.removeEventListener('keydown', dismissOnEscape)
+      router.events.off('routeChangeStart', close)
+    }
+  }, [colophonOpen, router.events])
+
+  async function handleThemeToggle(event) {
+    if (
+      typeof document === 'undefined' ||
+      typeof document.startViewTransition !== 'function' ||
+      window.matchMedia?.('(prefers-reduced-motion: reduce)').matches
+    ) {
+      toggleDarkMode()
+      return
+    }
+    const rect = event.currentTarget.getBoundingClientRect()
+    const hasSize = rect.width && rect.height
+    const x = hasSize ? rect.left + rect.width / 2 : window.innerWidth / 2
+    const y = hasSize ? rect.top + rect.height / 2 : window.innerHeight / 2
+    const radius = Math.hypot(
+      Math.max(x, window.innerWidth - x),
+      Math.max(y, window.innerHeight - y)
+    )
+    const transition = document.startViewTransition(() => {
+      flushSync(() => toggleDarkMode())
+    })
+    try {
+      await transition.ready
+      document.documentElement.animate(
+        {
+          clipPath: [
+            `circle(0px at ${x}px ${y}px)`,
+            `circle(${radius}px at ${x}px ${y}px)`
+          ]
+        },
+        {
+          duration: 320,
+          easing: 'cubic-bezier(0.22, 1, 0.36, 1)',
+          pseudoElement: '::view-transition-new(root)'
+        }
+      )
+    } catch {
+      // The theme update still applies if the transition is skipped.
+    }
+  }
+
   const active = activeDivider(router, post, category, NOTION_CONFIG, links)
   const github = siteConfig('CONTACT_GITHUB', '', NOTION_CONFIG)
   const since = siteConfig('SINCE', BLOG.SINCE, NOTION_CONFIG)
@@ -156,10 +324,33 @@ export default function BinderShell({
                 {tagline && <Bio className='fb-tagline'>{tagline}</Bio>}
               </div>
               <div className='fb-tools'>
-                <span className='fb-colophon' aria-label='手账条目索引'>
-                  LOG · {String(library.length).padStart(2, '0')}
-                </span>
+                <div className='fb-colophon-wrap' ref={colophonRef}>
+                  <button
+                    ref={colophonTriggerRef}
+                    type='button'
+                    className='fb-colophon'
+                    aria-expanded={colophonOpen}
+                    aria-controls='fb-colophon-card'
+                    aria-label={'手账索引 · 共 ' + library.length + ' 条记录'}
+                    onClick={() => setColophonOpen(open => !open)}
+                  >
+                    LOG · {String(library.length).padStart(2, '0')}
+                  </button>
+                  {colophonOpen && (
+                    <ColophonCard
+                      library={library}
+                      links={links}
+                      notionConfig={NOTION_CONFIG}
+                      onClose={() => setColophonOpen(false)}
+                      onSearch={() => {
+                        setColophonOpen(false)
+                        openSearch(searchTriggerRef.current)
+                      }}
+                    />
+                  )}
+                </div>
                 <button
+                  ref={searchTriggerRef}
                   className='fb-search-trigger'
                   onClick={event => openSearch(event.currentTarget)}
                   aria-label='搜索活页'
@@ -171,7 +362,9 @@ export default function BinderShell({
                 </button>
                 <button
                   className='fb-icon-button'
-                  onClick={toggleDarkMode}
+                  onClick={event => {
+                    void handleThemeToggle(event)
+                  }}
                   aria-label={isDarkMode ? '切换至浅色模式' : '切换至深色模式'}
                   aria-pressed={isDarkMode}
                 >
@@ -197,7 +390,12 @@ export default function BinderShell({
             </div>
           </header>
           <main id='fb-main' tabIndex={-1}>
-            {children}
+            <div
+              key={sheetKey}
+              className={didNavigate ? 'fb-page-enter' : undefined}
+            >
+              {children}
+            </div>
           </main>
           <footer className='fb-footer'>
             <span>
