@@ -55,6 +55,8 @@ export function Style() {
       --fb-body: var(--fb-serif); --fb-mono: 'JetBrains Mono', ui-monospace, SFMono-Regular, monospace;
       --fb-gutter: clamp(52px,5.6vw,88px); --fb-margin: clamp(22px,3.5vw,56px);
       --fb-shadow: 0 6px 20px -8px rgba(30,36,33,.08);
+      --fb-loupe-rim: rgba(255,255,255,.8); --fb-loupe-contact: rgba(24,31,27,.36);
+      --fb-loupe-nickel: #d6dad4;
       --fb-ease: cubic-bezier(.22,1,.36,1);
       min-height: 100vh; background: var(--fb-rim); color: var(--fb-ink); color-scheme: light;
       padding: clamp(8px,1vw,14px) clamp(12px,1.3vw,20px); font-family: var(--fb-display);
@@ -66,6 +68,8 @@ export function Style() {
       --fb-muted: #a4afa9; --fb-subtle: #7c8781; --fb-cobalt: #78a9ff;
       --fb-cobalt-hover: #a0c4ff; --fb-terracotta: #e07b58; --fb-seal-ink: #f29673;
       --fb-line: rgba(237,240,236,.15); --fb-blue-line: rgba(120,169,255,.28);
+      --fb-loupe-rim: rgba(234,246,242,.88); --fb-loupe-contact: rgba(8,12,10,.56);
+      --fb-loupe-nickel: #bbc4bc;
       --fb-grid: rgba(120,169,255,.05); color-scheme: dark;
     }
     #theme-fieldbook ::selection { color: var(--fb-paper); background: var(--fb-cobalt); }
@@ -285,15 +289,33 @@ export function Style() {
       #theme-fieldbook .fb-loupe-image { cursor: zoom-in; }
       #theme-fieldbook .fb-loupe-image[aria-pressed='true'] { cursor: crosshair; }
     }
-    .fb-loupe-lens { position: absolute; box-sizing: border-box; border: 1.5px solid var(--fb-cobalt); border-radius: 50%;
-      background-color: var(--fb-paper-soft); background-repeat: no-repeat; background-origin: border-box;
-      box-shadow: 0 10px 28px -8px rgba(22,30,26,.28); pointer-events: none; }
-    .fb-loupe-lens::after { content: ''; position: absolute; inset: 5px;
+    /* Percentage padding uses the mount's width, which matches the lens diameter. */
+    .fb-loupe-mount { position: absolute; top: 0; left: 0; pointer-events: none; }
+    .fb-loupe-lens { position: absolute; box-sizing: border-box; padding: 14%; border-radius: 50%; pointer-events: none;
+      background-color: transparent; background-repeat: no-repeat; background-origin: border-box; background-clip: content-box;
+      box-shadow: 0 1px 2px var(--fb-loupe-contact), 1px 5px 9px -2px var(--fb-loupe-contact); }
+    .fb-loupe-lens::before { content: ''; position: absolute; inset: 0; border-radius: 50%; pointer-events: none;
+      -webkit-mask: radial-gradient(circle closest-side,transparent 72%,#000 73%);
+      mask: radial-gradient(circle closest-side,transparent 72%,#000 73%);
+      -webkit-backdrop-filter: brightness(1.06) contrast(1.03); backdrop-filter: brightness(1.06) contrast(1.03);
       background:
-        linear-gradient(var(--fb-cobalt),var(--fb-cobalt)) top center / 1px 6px no-repeat,
-        linear-gradient(var(--fb-cobalt),var(--fb-cobalt)) bottom center / 1px 6px no-repeat,
-        linear-gradient(var(--fb-cobalt),var(--fb-cobalt)) center left / 6px 1px no-repeat,
-        linear-gradient(var(--fb-cobalt),var(--fb-cobalt)) center right / 6px 1px no-repeat; }
+        radial-gradient(circle closest-side at 49% 47%,transparent 81%,rgba(65,81,73,.13) 89%,rgba(246,252,250,.24) 96%,transparent),
+        conic-gradient(from 15deg,rgba(230,245,242,.18),rgba(255,255,255,.04) 18%,rgba(255,255,255,.32) 25%,
+          rgba(116,145,144,.16) 35%,rgba(255,255,255,.06) 48%,rgba(224,238,234,.22) 65%,rgba(255,255,255,.36) 83%,rgba(230,245,242,.18));
+      box-shadow: inset 1px 1px 1px var(--fb-loupe-rim), inset -2px -2px 2px rgba(242,250,247,.44),
+        inset 0 -4px 4px -2px var(--fb-loupe-contact); }
+    .fb-loupe-barrel { position: absolute; inset: 0; width: 100%; height: 100%; overflow: visible; pointer-events: none;
+      filter: drop-shadow(0 4px 7px rgba(14,18,16,.42)); }
+    .fb-loupe-barrel text { font-family: var(--fb-mono); fill: var(--fb-loupe-nickel); opacity: .68; }
+    .fb-loupe-glass { position: absolute; inset: 14%; border-radius: 50%; pointer-events: none;
+      box-shadow: inset 0 3px 9px rgba(10,14,12,.52), inset 0 -1px 2px rgba(255,255,255,.16),
+        inset 1px 0 1px rgba(90,185,198,.35), inset -1px -1px 1px rgba(185,118,78,.25); }
+    .fb-loupe-glass::after { content: ''; position: absolute; inset: 0; border-radius: inherit; pointer-events: none;
+      background:
+        radial-gradient(ellipse 16% 3.5% at 37% 12%,rgba(255,255,255,.48),transparent),
+        radial-gradient(circle closest-side at 51% 51%,transparent 92%,rgba(105,169,193,.14) 98%,transparent),
+        radial-gradient(circle closest-side at 49% 49%,transparent 94%,rgba(195,135,100,.10) 99%,transparent);
+      transform: rotate(-12deg); }
     .fb-loupe-bar { display: flex; align-items: center; justify-content: space-between; gap: 6px;
       padding: 4px clamp(7px,1.5vw,16px); border-top: 1px solid var(--fb-line); }
     .fb-loupe-counter { color: var(--fb-muted); font: .72rem var(--fb-mono); white-space: nowrap; }

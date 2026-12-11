@@ -1,4 +1,4 @@
-import { useRef, useState } from 'react'
+import { useId, useRef, useState } from 'react'
 import { compressImage } from '@/lib/db/notion/mapImage'
 import { siteConfig } from '@/lib/config'
 import { useFieldbook } from '../lib/context'
@@ -69,6 +69,59 @@ function lensAt({ clientX, clientY }, image, viewport, { clamp = false } = {}) {
     backgroundPosition: `${cursorX - left - x * MAGNIFICATION}px ${cursorY - top - y * MAGNIFICATION}px`,
     point: { x, y }
   }
+}
+
+function LoupeBarrel() {
+  const id = useId()
+  const metal = `fb-loupe-barrel-metal-${id}`
+  const chamfer = `fb-loupe-barrel-chamfer-${id}`
+  const arc = `fb-loupe-barrel-arc-${id}`
+
+  return (
+    <svg
+      className='fb-loupe-barrel'
+      viewBox='0 0 184 184'
+      aria-hidden='true'
+      focusable='false'
+    >
+      <defs>
+        <linearGradient id={metal} x2='75%' y2='100%'>
+          <stop stopColor='#555e59' />
+          <stop offset='.3' stopColor='#3a413e' />
+          <stop offset='.7' stopColor='#232826' />
+          <stop offset='1' stopColor='#343b37' />
+        </linearGradient>
+        <linearGradient id={chamfer} x2='80%' y2='100%'>
+          <stop stopColor='var(--fb-loupe-nickel)' />
+          <stop offset='.38' stopColor='#838b82' />
+          <stop offset='.72' stopColor='#232826' />
+          <stop offset='1' stopColor='#656e67' />
+        </linearGradient>
+        <path id={arc} d='M20 92a72 72 0 0 0 144 0' />
+      </defs>
+      <g transform='translate(92 92)' fill='none'>
+        <circle r='70' stroke={`url(#${metal})`} strokeWidth='12' />
+        <circle
+          r='74.2'
+          stroke='#111714'
+          strokeOpacity='.66'
+          strokeWidth='2.2'
+          strokeDasharray='1 1'
+          pathLength='240'
+        />
+        <circle r='75.5' stroke={`url(#${chamfer})`} />
+        <circle r='72.5' stroke='#101613' strokeOpacity='.6' strokeWidth='.65' />
+        <circle r='71.7' stroke='#b8bfb7' strokeOpacity='.23' strokeWidth='.5' />
+        <circle r='66.4' stroke={`url(#${chamfer})`} strokeWidth='.9' />
+        <circle r='64.6' stroke='#101613' strokeWidth='1.2' />
+      </g>
+      <text fontSize='6.4' letterSpacing='.16em' textAnchor='middle'>
+        <textPath href={`#${arc}`} startOffset='50%'>
+          {`FIELDBOOK · ${MAGNIFICATION}×`}
+        </textPath>
+      </text>
+    </svg>
+  )
 }
 
 export default function LoupeLightbox({ items, startIndex, trigger }) {
@@ -353,13 +406,21 @@ export default function LoupeLightbox({ items, startIndex, trigger }) {
                   </button>
                   {lens && (
                     <span
-                      className='fb-loupe-lens'
-                      aria-hidden='true'
-                      style={{
-                        ...lensStyle,
-                        backgroundImage: `url(${JSON.stringify(src)})`
-                      }}
-                    />
+                      className='fb-loupe-mount'
+                      style={{ width: lensStyle.width }}
+                    >
+                      <span
+                        className='fb-loupe-lens'
+                        aria-hidden='true'
+                        style={{
+                          ...lensStyle,
+                          backgroundImage: `url(${JSON.stringify(src)})`
+                        }}
+                      >
+                        <span className='fb-loupe-glass' aria-hidden='true' />
+                        <LoupeBarrel />
+                      </span>
+                    </span>
                   )}
                 </div>
               ) : (
@@ -409,7 +470,7 @@ export default function LoupeLightbox({ items, startIndex, trigger }) {
                   disabled={!src}
                   onClick={() => toggleLoupe()}
                 >
-                  <Icon name='search' size={14} />
+                  <Icon name='loupe' size={14} />
                   {loupeActive ? '退出放大' : '放大镜'}
                   <kbd aria-hidden='true'>Z</kbd>
                 </button>

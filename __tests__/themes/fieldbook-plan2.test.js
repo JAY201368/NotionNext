@@ -339,6 +339,27 @@ describe('Fieldbook optical loupe', () => {
     expect(viewport).not.toHaveClass('fb-loupe-zoomed')
   })
 
+  test('renders the engraved film loupe barrel and recessed glass inside the lens', () => {
+    const { container } = renderLoupe()
+    photoGeometry(container)
+    fireEvent.click(screen.getByRole('button', { name: '放大镜' }))
+
+    const lens = container.querySelector('.fb-loupe-lens')
+    const barrel = lens.querySelector('svg.fb-loupe-barrel')
+    const engraving = barrel.querySelector('textPath')
+    const arc = document.getElementById(engraving.getAttribute('href').slice(1))
+
+    expect(barrel).toHaveAttribute('viewBox', '0 0 184 184')
+    expect(barrel).toHaveAttribute('aria-hidden', 'true')
+    expect(barrel).toHaveAttribute('focusable', 'false')
+    expect(engraving).toHaveTextContent('FIELDBOOK · 2.2×')
+    expect(barrel.querySelector('defs')).toContainElement(arc)
+    expect(lens.querySelector('.fb-loupe-glass')).toHaveAttribute(
+      'aria-hidden',
+      'true'
+    )
+  })
+
   test('changes frames on horizontal single-touch swipes and ignores other gestures', () => {
     const { container } = renderLoupe()
     const stage = container.querySelector('.fb-loupe-photo')
