@@ -135,12 +135,6 @@ describe('Fieldbook optical loupe', () => {
     ).toBeVisible()
   }
 
-  function mockFineHover() {
-    jest.spyOn(window, 'matchMedia').mockImplementation(query => ({
-      matches: query === '(hover: hover) and (pointer: fine)'
-    }))
-  }
-
   function photoGeometry(container) {
     const image = screen.getByRole('img')
     const viewport = container.querySelector('.fb-loupe-viewport')
@@ -157,12 +151,14 @@ describe('Fieldbook optical loupe', () => {
   function pointerEvent(
     target,
     type,
-    { pointerType = 'mouse', ...options } = {}
+    { pointerType = 'mouse', pointerId = 1, isPrimary = true, ...options } = {}
   ) {
     fireEvent(
       target,
       Object.assign(new MouseEvent(type, { bubbles: true, ...options }), {
-        pointerType
+        pointerType,
+        pointerId,
+        isPrimary
       })
     )
   }
@@ -181,56 +177,110 @@ describe('Fieldbook optical loupe', () => {
     expectFrame(1)
   })
 
-  test('on coarse pointers, Z toggles pan, Shift pans horizontally and frame changes reset it', () => {
-    jest.spyOn(window, 'matchMedia').mockReturnValue({ matches: false })
-    renderLoupe()
+  test('Shift plus all four arrows nudges the lens 32px, clamps at the photo edge and leaves paging intact', () => {
+    const { container } = renderLoupe()
+    const { viewport } = photoGeometry(container)
     const dialog = screen.getByRole('dialog')
     const toggle = screen.getByRole('button', { name: '放大镜' })
+    const lens = () => container.querySelector('.fb-loupe-lens')
     fireEvent.keyDown(dialog, { key: 'z', ctrlKey: true })
     expect(toggle).toHaveAttribute('aria-pressed', 'false')
     fireEvent.keyDown(dialog, { key: 'Z' })
-    expect(toggle).toHaveAccessibleName('退出放大')
-    expect(toggle).toHaveAttribute('aria-pressed', 'true')
-    const viewport = screen.getByRole('region', { name: /照片细节/ })
-    expect(viewport).toHaveClass('fb-loupe-zoomed')
-    fireEvent.keyDown(viewport, { key: 'ArrowRight', shiftKey: true })
-    expect(viewport.scrollLeft).toBe(48)
+    expect(lens()).toHaveStyle({ left: '108px', top: '58px' })
+    function nudge(key) {
+      fireEvent.keyDown(dialog, { key, shiftKey: true })
+    }
+    nudge('ArrowRight')
+    expect(lens()).toHaveStyle({ left: '140px', top: '58px' })
+    nudge('ArrowDown')
+    expect(lens()).toHaveStyle({ left: '140px', top: '90px' })
+    nudge('ArrowLeft')
+    nudge('ArrowUp')
+    expect(lens()).toHaveStyle({ left: '108px', top: '58px' })
+    for (let i = 0; i < 5; i++) nudge('ArrowUp')
+    // The top of the painted image is 50px below the viewport edge.
+    expect(lens()).toHaveStyle({ top: '0px' })
+    expect(lens().style.backgroundPosition.split(' ')[1]).toBe('50px')
     expectFrame(1)
-    fireEvent.click(toggle)
-    expect(toggle).toHaveAttribute('aria-pressed', 'false')
-    fireEvent.click(toggle)
-    expect(toggle).toHaveAttribute('aria-pressed', 'true')
-    fireEvent.keyDown(viewport, { key: 'ArrowRight' })
+
+    fireEvent.keyDown(dialog, { key: 'ArrowRight' })
     expectFrame(2)
     expect(toggle).toHaveAttribute('aria-pressed', 'false')
-    expect(viewport).not.toHaveClass('fb-loupe-zoomed')
-    fireEvent.keyDown(dialog, { key: 'z' })
-    fireEvent.keyDown(dialog, { key: 'z' })
-    expect(toggle).toHaveAttribute('aria-pressed', 'false')
+    expect(viewport).not.toHaveClass('fb-loupe-active')
+    expect(lens()).not.toBeInTheDocument()
   })
 
-  test('touch can select pan on a fine-hover device and later mouse motion leaves it in pan', () => {
-    mockFineHover()
+  test.each(['mouse', ''])(
+    'tracks a touch pointer and ignores a trailing Safari click with pointerType %p',
+    pointerType => {
+      const { container } = renderLoupe()
+      const { viewport, image } = photoGeometry(container)
+      const photo = screen.getByRole('button', { name: '检查照片 · Field' })
+      const toggle = screen.getByRole('button', { name: '放大镜' })
+      const lens = () => container.querySelector('.fb-loupe-lens')
+      viewport.setPointerCapture = jest.fn()
+      pointerEvent(toggle, 'click', { pointerType, detail: 1 })
+      expect(lens()).toHaveStyle({ left: '108px', top: '58px' })
+      expect(viewport).toHaveClass('fb-loupe-active')
+      expect(image).toHaveAttribute('draggable', 'false')
+
+      pointerEvent(photo, 'pointerdown', {
+        pointerType: 'touch',
+        clientX: 270,
+        clientY: 210
+      })
+      expect(viewport.setPointerCapture).toHaveBeenCalledWith(1)
+      expect(lens()).toHaveStyle({ left: '78px', top: '58px' })
+      pointerEvent(viewport, 'pointermove', {
+        pointerType: 'touch',
+        clientX: 540,
+        clientY: 80
+      })
+      expect(lens()).toHaveStyle({ left: '216px', top: '0px' })
+      const parked = lens().style.backgroundPosition
+      pointerEvent(viewport, 'pointerup', { pointerType: 'touch' })
+      pointerEvent(viewport, 'pointerout', { pointerType: 'touch' })
+      pointerEvent(photo, 'click', { pointerType, detail: 1 })
+      expect(lens().style.backgroundPosition).toBe(parked)
+      expect(toggle).toHaveAttribute('aria-pressed', 'true')
+      expectFrame(1)
+    }
+  )
+
+  test('touch-only events clamp to the painted edge and keep the lens parked after release and click', () => {
     const { container } = renderLoupe()
     const { viewport } = photoGeometry(container)
+    const photo = screen.getByRole('button', { name: '检查照片 · Field' })
     const toggle = screen.getByRole('button', { name: '放大镜' })
-    pointerEvent(toggle, 'pointerdown', { pointerType: 'touch' })
-    fireEvent.click(toggle, { detail: 1 })
+    const lens = () => container.querySelector('.fb-loupe-lens')
+    fireEvent.click(toggle)
+    const start = { identifier: 1, clientX: 300, clientY: 210 }
+    fireEvent.touchStart(photo, { touches: [start] })
+    const end = { ...start, clientX: 100, clientY: 80 }
+    fireEvent.touchMove(photo, { touches: [end] })
+    expect(lens()).toHaveStyle({
+      left: '0px',
+      top: '0px',
+      'background-position': '0px 50px'
+    })
+    fireEvent.touchEnd(photo, { changedTouches: [end], touches: [] })
+    pointerEvent(viewport, 'pointerout', { pointerType: 'touch' })
+    pointerEvent(photo, 'click', { pointerType: 'mouse', detail: 1 })
+    expect(lens()).toHaveStyle({ left: '0px', top: '0px' })
     expect(toggle).toHaveAttribute('aria-pressed', 'true')
-    expect(viewport).toHaveClass('fb-loupe-zoomed')
-    pointerEvent(viewport, 'pointermove', { clientX: 300, clientY: 210 })
-    expect(container.querySelector('.fb-loupe-lens')).not.toBeInTheDocument()
-    expect(viewport).toHaveClass('fb-loupe-zoomed')
-    fireEvent.keyDown(viewport, { key: 'ArrowLeft', shiftKey: true })
-    expect(viewport.scrollLeft).toBe(-48)
-    fireEvent.click(screen.getByRole('button', { name: '下一张照片' }))
-    expectFrame(2)
-    expect(viewport).not.toHaveClass('fb-loupe-zoomed')
+    expectFrame(1)
+
+    fireEvent.touchStart(photo, { touches: [start] })
+    fireEvent.touchEnd(photo, { changedTouches: [start], touches: [] })
+    fireEvent.click(photo, { detail: 1 })
+    expect(lens()).toHaveStyle({ left: '108px', top: '58px' })
+    fireEvent.click(toggle)
+    expect(lens()).not.toBeInTheDocument()
+    expect(viewport).not.toHaveClass('fb-loupe-active')
     expect(toggle).toHaveAttribute('aria-pressed', 'false')
   })
 
   test('desktop toolbar starts the lens at center and pointer movement never enlarges the base image', () => {
-    mockFineHover()
     const { container } = renderLoupe()
     const { viewport } = photoGeometry(container)
     const toggle = screen.getByRole('button', { name: '放大镜' })
@@ -257,7 +307,6 @@ describe('Fieldbook optical loupe', () => {
   })
 
   test('desktop Z uses the last fine-pointer position and stays at base size', () => {
-    mockFineHover()
     const { container } = renderLoupe()
     const { viewport } = photoGeometry(container)
     const toggle = screen.getByRole('button', { name: '放大镜' })
@@ -272,8 +321,7 @@ describe('Fieldbook optical loupe', () => {
     })
   })
 
-  test('a mouse or pen can activate the optical lens before the image loads on a coarse device', () => {
-    jest.spyOn(window, 'matchMedia').mockReturnValue({ matches: false })
+  test('shows the optical lens once an image finishes loading', () => {
     const { container } = renderLoupe()
     const { viewport, image, naturalWidth } = photoGeometry(container)
     naturalWidth.mockReturnValue(0)
@@ -323,6 +371,20 @@ describe('Fieldbook optical loupe', () => {
     fireEvent.click(toggle)
     swipe(60, 0)
     expectFrame(1)
+  })
+
+  test('mouse clicks on the photo toggle the lens at the clicked point', () => {
+    const { container } = renderLoupe()
+    photoGeometry(container)
+    const photo = screen.getByRole('button', { name: '检查照片 · Field' })
+    pointerEvent(photo, 'click', { detail: 1, clientX: 330, clientY: 235 })
+    expect(container.querySelector('.fb-loupe-lens')).toHaveStyle({
+      left: '138px',
+      top: '83px'
+    })
+    pointerEvent(photo, 'click', { detail: 1, clientX: 330, clientY: 235 })
+    expect(photo).toHaveAttribute('aria-pressed', 'false')
+    expect(container.querySelector('.fb-loupe-lens')).not.toBeInTheDocument()
   })
 
   test('samples the painted image at 2.2×, clamps the lens and resets on source failure', () => {

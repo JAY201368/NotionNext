@@ -278,11 +278,9 @@ export function Style() {
     .fb-loupe-photo { flex: 1; display: grid; place-items: center; padding: clamp(10px,2vw,30px); min-height: 40vh; }
     .fb-loupe-photo[data-swipe],.fb-loupe-photo[data-swipe] .fb-loupe-viewport { touch-action: pan-y pinch-zoom; }
     .fb-loupe-viewport { position: relative; width: 100%; height: min(70vh,800px); overflow: hidden; }
-    .fb-loupe-viewport.fb-loupe-zoomed { overflow: auto; overscroll-behavior: contain; }
-    #theme-fieldbook .fb-loupe-viewport:focus-visible { outline-offset: -2px; }
+    .fb-loupe-active { touch-action: none; user-select: none; -webkit-user-select: none; -webkit-touch-callout: none; }
     .fb-loupe-image { display: block; width: 100%; height: 100%; }
     .fb-loupe-image img { display: block; width: 100%; height: 100%; object-fit: contain; }
-    .fb-loupe-zoomed .fb-loupe-image { width: 200%; max-width: none; height: 200%; }
     @media (any-pointer: fine) {
       #theme-fieldbook .fb-loupe-image { cursor: zoom-in; }
       #theme-fieldbook .fb-loupe-image[aria-pressed='true'] { cursor: crosshair; }
