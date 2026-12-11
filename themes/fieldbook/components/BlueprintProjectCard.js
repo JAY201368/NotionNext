@@ -88,6 +88,7 @@ export default function BlueprintProjectCard({ post }) {
         ) : (
           <Schematic />
         )}
+        <span className='fb-reg-marks' aria-hidden='true' />
       </div>
       <div className='fb-project-copy'>
         <div className='fb-card-title'>

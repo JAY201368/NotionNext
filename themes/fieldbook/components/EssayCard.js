@@ -1,5 +1,6 @@
 import { dateLabel, names, postHref, textValue } from '../lib/classify'
 import FieldLink from './FieldLink'
+import Icon from './Icons'
 
 export default function EssayCard({ post }) {
   return (
@@ -16,6 +17,7 @@ export default function EssayCard({ post }) {
         <FieldLink className='fb-stretched' href={postHref(post)}>
           {textValue(post.title) || '未命名文章'}
         </FieldLink>
+        <Icon name='arrow' size={15} className='fb-essay-arrow' />
       </h3>
       {textValue(post.summary) && <p className='fb-clamp'>{post.summary}</p>}
     </article>

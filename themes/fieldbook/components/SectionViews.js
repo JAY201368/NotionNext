@@ -1,4 +1,4 @@
-import { useState } from 'react'
+import { useRef, useState } from 'react'
 import { siteConfig } from '@/lib/config'
 import { extractPhotoItemsFromPost, names, postHref } from '../lib/classify'
 import BlueprintProjectCard, { Schematic } from './BlueprintProjectCard'
@@ -146,18 +146,58 @@ export function Pagination({
   )
 }
 
-function Filter({ label, choices, value, onChange }) {
-  if (!choices.length) return null
+const TAG_LIMIT = 10
+
+function Filter({ tags, total, value, onChange }) {
+  const [expanded, setExpanded] = useState(false)
+  const allRef = useRef(null)
+  const hiddenCount = Math.max(0, tags.length - TAG_LIMIT)
+  const visible = expanded ? tags : tags.slice(0, TAG_LIMIT)
+  const selected = tags.find(tag => tag.name === value)
+  const retainSelected = !expanded && selected && !visible.includes(selected)
+  if (retainSelected) {
+    visible[TAG_LIMIT - 1] = selected
+  }
+
   return (
-    <label className='fb-filter'>
-      {label}
-      <select value={value} onChange={event => onChange(event.target.value)}>
-        <option value=''>全部</option>
-        {choices.map(name => (
-          <option key={name}>{name}</option>
-        ))}
-      </select>
-    </label>
+    <div className='fb-tag-index' role='group' aria-label='按标签筛选'>
+      <button
+        ref={allRef}
+        type='button'
+        aria-pressed={value === ''}
+        onClick={() => onChange('')}
+      >
+        全部 <small>{total}</small>
+      </button>
+      {visible.map(({ name, count }) => (
+        <button
+          key={name}
+          type='button'
+          aria-pressed={value === name}
+          onClick={event => {
+            if (
+              retainSelected &&
+              value === name &&
+              event.currentTarget === document.activeElement
+            ) {
+              allRef.current.focus({ preventScroll: true })
+            }
+            onChange(value === name ? '' : name)
+          }}
+        >
+          {name} <small>{count}</small>
+        </button>
+      ))}
+      {hiddenCount > 0 && (
+        <button
+          type='button'
+          aria-expanded={expanded}
+          onClick={() => setExpanded(!expanded)}
+        >
+          {expanded ? '收起' : `更多标签 (+${hiddenCount})`}
+        </button>
+      )}
+    </div>
   )
 }
 
@@ -178,12 +218,21 @@ function SectionView({
     photo: ['Photos', '摄影相册'],
     blog: ['Blog', '技术手记']
   }
-  const tags = names(posts.flatMap(post => names(post.tags)))
-  const filtered = tag
-    ? posts.filter(post => names(post.tags).includes(tag))
-    : posts
+  const taggedPosts = new Map()
+  for (const post of posts) {
+    for (const name of names(post.tags)) {
+      if (!taggedPosts.has(name)) taggedPosts.set(name, [])
+      taggedPosts.get(name).push(post)
+    }
+  }
+  const tags = Array.from(taggedPosts, ([name, matches]) => ({
+    name,
+    count: matches.length
+  })).sort((a, b) => b.count - a.count)
+  const selectedTag = taggedPosts.has(tag) ? tag : ''
+  const filtered = selectedTag ? taggedPosts.get(selectedTag) : posts
   // A local filter searches the complete section, independent of its current page.
-  const slicing = completeList && pageSize > 0 && !tag
+  const slicing = completeList && pageSize > 0 && !selectedTag
   const pages = slicing ? Math.ceil(posts.length / pageSize) : totalPages
   const current = Math.max(1, Math.min(Number(page) || 1, pages || 1))
   const visible = slicing
@@ -199,16 +248,21 @@ function SectionView({
         href={isBlog ? '/archive' : undefined}
       />
       {tags.length > 0 && (
-        <div className='fb-filters'>
-          <Filter label='标签' choices={tags} value={tag} onChange={setTag} />
-        </div>
+        <Filter
+          tags={tags}
+          total={posts.length}
+          value={selectedTag}
+          onChange={setTag}
+        />
       )}
       {posts.length > 0 && !visible.length ? (
         <p className='fb-hint'>此页没有符合条件的记录。</p>
       ) : (
         <CardGrid kind={kind} posts={visible} />
       )}
-      {!tag && <Pagination page={current} totalPages={pages} base={base} />}
+      {!selectedTag && (
+        <Pagination page={current} totalPages={pages} base={base} />
+      )}
     </section>
   )
 }

@@ -4,6 +4,8 @@ import LazyImage from '@/components/LazyImage'
 import CONFIG from '../config'
 import { siteConfig } from '@/lib/config'
 import dynamic from 'next/dynamic'
+import { useEffect, useMemo, useRef } from 'react'
+import { createPortal } from 'react-dom'
 import {
   dateLabel,
   extractPhotoItemsFromPost,
@@ -15,6 +17,7 @@ import {
   textValue
 } from '../lib/classify'
 import { useFieldbook } from '../lib/context'
+import { useHeadingPermalink, useReadingPosition } from '../lib/reading'
 import { ProjectLinks, Schematic } from './BlueprintProjectCard'
 import FieldDialog from './FieldDialog'
 import FieldLink from './FieldLink'
@@ -24,25 +27,50 @@ import Icon from './Icons'
 const ShareBar = dynamic(() => import('@/components/ShareBar'), { ssr: false })
 const Comment = dynamic(() => import('@/components/Comment'), { ssr: false })
 
-function Toc({ entries, onSelect }) {
+function Toc({ entries, activeId, onSelect }) {
   return (
     <nav className='fb-toc-links' aria-label='文章目录'>
-      {entries.map(entry => {
-        const id = entry.id.replace(/-/g, '')
-        return (
-          <a
-            key={id}
-            href={'#' + id}
-            onClick={onSelect}
-            style={{
-              paddingInlineStart:
-                Math.min(4, Number(entry.indentLevel) || 0) * 12
-            }}
-          >
-            {textValue(entry.text)}
-          </a>
-        )
-      })}
+      {entries.map(entry => (
+        <a
+          key={entry.id}
+          href={'#' + entry.id}
+          aria-current={activeId === entry.id ? 'location' : undefined}
+          onClick={onSelect}
+          style={{
+            paddingInlineStart:
+              9 + Math.min(4, Math.max(0, Number(entry.indentLevel) || 0)) * 12
+          }}
+        >
+          {textValue(entry.text)}
+        </a>
+      ))}
+    </nav>
+  )
+}
+
+function ArticleNavigation({ prev, next }) {
+  const prevHref = postHref(prev)
+  const nextHref = postHref(next)
+  if (!prevHref && !nextHref) return null
+
+  return (
+    <nav className='fb-article-nav' aria-label='前后篇章'>
+      {prevHref && (
+        <FieldLink href={prevHref} rel='prev'>
+          <span className='fb-nav-label'>
+            <Icon name='back' size={14} /> 上一篇
+          </span>
+          <strong>{textValue(prev.title) || '未命名记录'}</strong>
+        </FieldLink>
+      )}
+      {nextHref && (
+        <FieldLink href={nextHref} rel='next'>
+          <span className='fb-nav-label'>
+            下一篇 <Icon name='arrow' size={14} />
+          </span>
+          <strong>{textValue(next.title) || '未命名记录'}</strong>
+        </FieldLink>
+      )}
     </nav>
   )
 }
@@ -53,10 +81,11 @@ export default function ArticleView({
   validPassword,
   unlockError,
   postUnlockUnavailable,
+  prev,
+  next,
   recommendPosts,
   NOTION_CONFIG
 }) {
-  const { links, tocDrawerOpen, openToc, closeToc, trigger } = useFieldbook()
   if (lock || postUnlockUnavailable)
     return (
       <div className='fb-lock'>
@@ -74,6 +103,54 @@ export default function ArticleView({
         正在查找这页记录…
       </div>
     )
+  return (
+    <ArticleContent
+      key={post.id || postHref(post)}
+      post={post}
+      prev={prev}
+      next={next}
+      recommendPosts={recommendPosts}
+      NOTION_CONFIG={NOTION_CONFIG}
+    />
+  )
+}
+
+function ArticleContent({ post, prev, next, recommendPosts, NOTION_CONFIG }) {
+  const { links, tocDrawerOpen, openToc, closeToc, trigger } = useFieldbook()
+  const articleRef = useRef(null)
+  const tocRef = useRef(null)
+  const toc = useMemo(() => {
+    if (!Array.isArray(post.toc)) return []
+    return post.toc
+      .filter(item => typeof item?.id === 'string' && item.text)
+      .map(item => ({ ...item, id: item.id.replace(/-/g, '') }))
+      .filter(item => item.id)
+  }, [post.toc])
+  const { activeId, progress } = useReadingPosition(
+    articleRef,
+    toc,
+    post.blockMap
+  )
+  const notice = useHeadingPermalink(articleRef, post.blockMap)
+
+  useEffect(() => {
+    const sidebar = tocRef.current
+    if (
+      !sidebar ||
+      sidebar.clientHeight === 0 ||
+      sidebar.scrollHeight <= sidebar.clientHeight
+    )
+      return
+    const active = sidebar.querySelector('[aria-current="location"]')
+    if (!active) return
+    const viewportTop = sidebar.getBoundingClientRect().top + sidebar.clientTop
+    const viewportBottom = viewportTop + sidebar.clientHeight
+    const link = active.getBoundingClientRect()
+    if (link.top < viewportTop) sidebar.scrollTop += link.top - viewportTop
+    else if (link.bottom > viewportBottom)
+      sidebar.scrollTop += link.bottom - viewportBottom
+  }, [activeId, toc])
+
   const kind = postKind(post, NOTION_CONFIG)
   const isProfile =
     post.slug === 'article/profile' || isProfileMenuEntry(post, links?.Profile)
@@ -82,9 +159,6 @@ export default function ArticleView({
   ]
   const ext = getPostExt(post)
   const items = extractPhotoItemsFromPost(post)
-  const toc = Array.isArray(post.toc)
-    ? post.toc.filter(item => typeof item?.id === 'string' && item.text)
-    : []
   const related = Array.isArray(recommendPosts)
     ? recommendPosts.filter(
         item => item && postHref(item) && postHref(item) !== postHref(post)
@@ -190,12 +264,23 @@ export default function ArticleView({
         </button>
       )}
       <div className={'fb-reading-layout' + (toc.length ? ' fb-with-toc' : '')}>
-        <div className='fb-reading' id='article-wrapper'>
+        <div className='fb-reading' id='article-wrapper' ref={articleRef}>
           {post.blockMap && <NotionPage post={post} />}
+          <span className='sr-only' role='status' aria-live='polite'>
+            {notice?.message}
+          </span>
+          {notice &&
+            createPortal(
+              <span className='fb-anchor-stamp' aria-hidden='true'>
+                {notice.message}
+              </span>,
+              notice.target
+            )}
           <div className='fb-endnotes'>
             {siteConfig('POST_SHARE_BAR_ENABLE', false, NOTION_CONFIG) && (
               <ShareBar post={post} />
             )}
+            {!isProfile && <ArticleNavigation prev={prev} next={next} />}
             {related.length > 0 && (
               <section className='fb-related'>
                 <h2>相关记录</h2>
@@ -211,9 +296,18 @@ export default function ArticleView({
           </div>
         </div>
         {toc.length > 0 && (
-          <aside className='fb-toc'>
-            <h2>文章目录</h2>
-            <Toc entries={toc} />
+          <aside className='fb-toc' ref={tocRef}>
+            <div className='fb-toc-head'>
+              <h2>文章目录</h2>
+              <span className='fb-toc-progress'>
+                <span className='sr-only'>阅读进度 </span>
+                {progress}%
+              </span>
+            </div>
+            <div className='fb-toc-track' aria-hidden='true'>
+              <span style={{ transform: `scaleX(${progress / 100})` }} />
+            </div>
+            <Toc entries={toc} activeId={activeId} />
           </aside>
         )}
       </div>
@@ -235,7 +329,7 @@ export default function ArticleView({
                 <Icon name='close' />
               </button>
             </div>
-            <Toc entries={toc} onSelect={closeToc} />
+            <Toc entries={toc} activeId={activeId} onSelect={closeToc} />
           </div>
         </FieldDialog>
       )}

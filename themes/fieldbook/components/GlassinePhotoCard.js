@@ -46,6 +46,7 @@ export default function GlassinePhotoCard({ items, index, eager = false }) {
             尚无封面
           </span>
         )}
+        {activeSrc && <span className='fb-photo-corners' aria-hidden='true' />}
       </span>
       <span className='fb-photo-caption'>
         <strong>{item.title}</strong>
