@@ -9,11 +9,19 @@ import Icon from './Icons'
 const LENS_DIAMETER = 184
 const MAGNIFICATION = 2.2
 
-function lensAt({ clientX, clientY }, image, viewport, zoomed) {
+function hasFineHover() {
+  return Boolean(
+    typeof window !== 'undefined' &&
+    window.matchMedia?.('(hover: hover) and (pointer: fine)').matches
+  )
+}
+
+const isFinePointer = type => type === 'mouse' || type === 'pen'
+
+function lensAt({ clientX, clientY }, image, viewport) {
   if (!image?.naturalWidth || !image.naturalHeight) return null
   const frame = viewport.getBoundingClientRect()
-  // The unzoomed image box fills the viewport, even when the fallback is scrolled.
-  const box = zoomed ? frame : image.getBoundingClientRect()
+  const box = image.getBoundingClientRect()
   const scale = Math.min(
     box.width / image.naturalWidth,
     box.height / image.naturalHeight
@@ -50,11 +58,13 @@ export default function LoupeLightbox({ items, startIndex, trigger }) {
   const [index, setIndex] = useState(startIndex)
   const item = items[index] || {}
   const [failedSources, setFailedSources] = useState(() => new Set())
-  const [loupeActive, setLoupeActive] = useState(false)
+  const [loupeMode, setLoupeMode] = useState(null)
   const [lens, setLens] = useState(null)
   const imageRef = useRef(null)
   const viewportRef = useRef(null)
   const imagePointerType = useRef(null)
+  const togglePointerType = useRef(null)
+  const lastPointerRef = useRef(null)
   const touchStart = useRef(null)
   const zoomSrc = compressImage(
     item.src,
@@ -64,7 +74,8 @@ export default function LoupeLightbox({ items, startIndex, trigger }) {
   const src = [zoomSrc, item.src, item.thumbnail].find(
     url => url && !failedSources.has(url)
   )
-  const zoomed = loupeActive && !lens
+  const loupeActive = loupeMode !== null
+  const zoomed = loupeMode === 'pan'
   const canSwipe = items.length > 1 && !loupeActive
 
   useEffect(() => {
@@ -75,7 +86,7 @@ export default function LoupeLightbox({ items, startIndex, trigger }) {
   }, [zoomed])
 
   function resetLoupe() {
-    setLoupeActive(false)
+    setLoupeMode(null)
     setLens(null)
     touchStart.current = null
   }
@@ -86,15 +97,33 @@ export default function LoupeLightbox({ items, startIndex, trigger }) {
     setIndex(current => (current + step + items.length) % items.length)
   }
 
-  function toggleLoupe(pointer) {
+  function placeInitialLens(pointer = lastPointerRef.current) {
+    const image = imageRef.current
+    const viewport = viewportRef.current
+    if (!image?.naturalWidth || !image.naturalHeight) return
+    const box = image.getBoundingClientRect()
+    // The painted image is centered within its object-fit: contain box.
+    const center = {
+      clientX: box.left + box.width / 2,
+      clientY: box.top + box.height / 2
+    }
+    setLens(
+      (pointer && lensAt(pointer, image, viewport)) ||
+        lensAt(center, image, viewport)
+    )
+  }
+
+  function toggleLoupe(pointerType, pointer) {
     if (!src) return
     if (loupeActive) {
       resetLoupe()
     } else {
       touchStart.current = null
-      setLoupeActive(true)
-      if (pointer)
-        setLens(lensAt(pointer, imageRef.current, viewportRef.current, false))
+      const useLens =
+        isFinePointer(pointerType) ||
+        (pointerType !== 'touch' && hasFineHover())
+      setLoupeMode(useLens ? 'lens' : 'pan')
+      if (useLens) placeInitialLens(pointer)
     }
   }
 
@@ -200,21 +229,21 @@ export default function LoupeLightbox({ items, startIndex, trigger }) {
                       : undefined
                   }
                   onPointerMove={event => {
-                    if (
-                      loupeActive &&
-                      ['mouse', 'pen'].includes(event.pointerType)
-                    ) {
-                      setLens(
-                        lensAt(
-                          event,
-                          imageRef.current,
-                          event.currentTarget,
-                          zoomed
-                        )
-                      )
+                    if (!isFinePointer(event.pointerType)) return
+                    const pointer = {
+                      clientX: event.clientX,
+                      clientY: event.clientY
                     }
+                    lastPointerRef.current = pointer
+                    if (loupeMode === 'lens')
+                      setLens(
+                        lensAt(pointer, imageRef.current, event.currentTarget)
+                      )
                   }}
-                  onPointerLeave={() => setLens(null)}
+                  onPointerLeave={() => {
+                    lastPointerRef.current = null
+                    setLens(null)
+                  }}
                 >
                   <button
                     type='button'
@@ -226,13 +255,16 @@ export default function LoupeLightbox({ items, startIndex, trigger }) {
                       imagePointerType.current = event.pointerType
                     }}
                     onClick={event => {
-                      if (
-                        event.detail &&
-                        (event.nativeEvent.pointerType ||
-                          imagePointerType.current) === 'touch'
-                      )
-                        return
-                      toggleLoupe(event.detail ? event : undefined)
+                      const pointerType =
+                        event.nativeEvent.pointerType ||
+                        (event.detail
+                          ? imagePointerType.current || 'mouse'
+                          : undefined)
+                      if (pointerType !== 'touch')
+                        toggleLoupe(
+                          pointerType,
+                          event.detail ? event : undefined
+                        )
                     }}
                   >
                     {/* eslint-disable-next-line @next/next/no-img-element */}
@@ -241,6 +273,9 @@ export default function LoupeLightbox({ items, startIndex, trigger }) {
                       ref={imageRef}
                       src={src}
                       alt={item.title}
+                      onLoad={() => {
+                        if (loupeMode === 'lens') placeInitialLens()
+                      }}
                       onError={() => {
                         resetLoupe()
                         setFailedSources(
@@ -301,7 +336,16 @@ export default function LoupeLightbox({ items, startIndex, trigger }) {
                   aria-pressed={loupeActive}
                   aria-keyshortcuts='Z'
                   disabled={!src}
-                  onClick={() => toggleLoupe()}
+                  onPointerDown={event => {
+                    togglePointerType.current = event.pointerType
+                  }}
+                  onClick={event => {
+                    const pointerType =
+                      event.nativeEvent.pointerType ||
+                      (event.detail ? togglePointerType.current : undefined)
+                    togglePointerType.current = null
+                    toggleLoupe(pointerType)
+                  }}
                 >
                   <Icon name='search' size={14} />
                   {loupeActive ? '退出放大' : '放大镜'}
